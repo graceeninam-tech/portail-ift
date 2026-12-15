@@ -50,7 +50,7 @@ async function ContenuEvenements({ searchParams }: Props) {
                 <div className="record-card-copy">
                   <strong>{e.titre}</strong>
                   <div className="record-meta">{e.jour} · {e.nom} · {e.participants} participants</div>
-                  {e.compte_rendu && <p>{e.compte_rendu}</p>}
+                  {e.compte_rendu && <p className="event-notes">{e.compte_rendu}</p>}
                 </div>
               </li>
             ))}
