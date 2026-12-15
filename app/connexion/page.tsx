@@ -19,7 +19,7 @@ async function Connexion({ searchParams }: Props) {
     <main className="login-shell">
       <section className="login-card">
         <Image src="/ift.webp" alt="" width={92} height={92} className="brand-mark" />
-        <p className="eyebrow">IFT / CHRONO · ACCÈS SÉCURISÉ</p>
+        <p className="eyebrow">Ravis de vous retrouver</p>
         <h1>Connexion</h1>
         <p>Retrouvez votre espace de suivi des communautés tech de Lomé.</p>
         {erreur && <p className="login-error">Mot de passe incorrect. Réessayez.</p>}

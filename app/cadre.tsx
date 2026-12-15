@@ -17,7 +17,7 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
           </span>
         </Link>
         <div className="portal-account">
-          <span className="access-state">{role === "admin" ? "Accès institut" : "Accès communauté"}</span>
+          <span className="access-state">{role === "admin" ? "Institut français" : "Communauté"}</span>
           <form action={deconnecter} className="logout-form">
             <button className="logout-button">Déconnexion</button>
           </form>
@@ -28,10 +28,10 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
       </nav>
       <section className="page-heading">
         <div>
-          <p className="eyebrow">Espace opérationnel / 2090</p>
+          <p className="eyebrow">Portail de l&apos;Institut français du Togo</p>
           <h1>{titre}</h1>
         </div>
-        <span className="page-heading-meta">IFT · Lomé / TG<br />Réseau sécurisé</span>
+        <span className="page-heading-meta">Espace Institut français</span>
       </section>
       <div className="portal-content">{children}</div>
       <footer className="portal-footer">

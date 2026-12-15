@@ -39,7 +39,7 @@ async function ContenuTableau({ searchParams }: Props) {
     <Cadre role={role} titre="Tableau de bord">
       <div className="page-content page-content--wide">
         <section className="glass-panel">
-          <h2>Vue d’ensemble <span className="info-badge">Temps réel</span></h2>
+          <h2>Vue d’ensemble <span className="info-badge">Ensemble, ça compte</span></h2>
           <div className="metrics-grid">
             {cartes.map(([nom, n], index) => (
               <article className="metric-card" key={String(nom)}>

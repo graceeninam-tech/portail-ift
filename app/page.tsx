@@ -37,11 +37,11 @@ export default function Accueil() {
           />
         </div>
         <div className="landing-copy">
-          <span className="landing-kicker">Lomé · Togo / 06°08′N</span>
-          <h1 className="landing-title">Le futur<br />se <span>connecte.</span></h1>
+          <span className="landing-kicker">Lomé · Des idées en mouvement</span>
+          <h1 className="landing-title">Les idées<br />se <span>rencontrent.</span></h1>
           <p className="landing-description">
-            IFT-CHRONO rassemble les communautés tech de Lomé. Suivez les événements,
-            les conventions et l’impact des initiatives en un seul espace.
+            Des personnes curieuses, des idées généreuses et des projets qui font grandir
+            la tech à Lomé. IFT-CHRONO aide les communautés à se retrouver et à avancer.
           </p>
           <div className="landing-actions">
             <Link href="/connexion" className="landing-cta">Entrer dans le portail <span aria-hidden="true">↗</span></Link>
@@ -52,16 +52,16 @@ export default function Accueil() {
 
       <section className="landing-overview" aria-label="Fonctionnalités du portail">
         <article className="overview-item">
-          <span className="overview-index">01 / SUIVRE</span>
-          <div><strong>Communautés</strong><span>Un réseau tech en mouvement</span></div>
+          <span className="overview-index">01 / SE RETROUVER</span>
+          <div><strong>Communautés</strong><span>Des personnes qui partagent</span></div>
         </article>
         <article className="overview-item">
-          <span className="overview-index">02 / MESURER</span>
-          <div><strong>Événements</strong><span>Activités et participations</span></div>
+          <span className="overview-index">02 / PARTAGER</span>
+          <div><strong>Événements</strong><span>Des idées qui prennent vie</span></div>
         </article>
         <article className="overview-item">
-          <span className="overview-index">03 / ANTICIPER</span>
-          <div><strong>Conventions</strong><span>Échéances et suivi clair</span></div>
+          <span className="overview-index">03 / CONSTRUIRE</span>
+          <div><strong>Conventions</strong><span>Des projets qui durent</span></div>
         </article>
       </section>
 
@@ -69,7 +69,7 @@ export default function Accueil() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">Un écosystème vivant</p>
-            <h2>Les voix du réseau</h2>
+            <h2>Les visages du réseau</h2>
           </div>
           <span>LOMÉ / TG</span>
         </div>

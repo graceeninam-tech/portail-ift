@@ -37,7 +37,7 @@ async function ContenuEvenements() {
           <h2>Les rendez-vous <span className="info-badge">{liste.length} événements</span></h2>
           <ul className="record-list">
             {liste.map((e) => (
-              <li className="record-card" key={e.id}>
+              <li className="record-card record-card--image" key={e.id}>
                 <CommunityImage name={e.nom} context={e.titre} />
                 <div className="record-card-copy">
                   <strong>{e.titre}</strong>

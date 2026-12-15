@@ -33,7 +33,7 @@ async function ContenuCommunautes() {
           <h2>Les communautés <span className="info-badge">{liste.length} au rendez-vous</span></h2>
           <ul className="record-list">
             {liste.map((c) => (
-              <li className="record-card" key={c.id}>
+              <li className="record-card record-card--image" key={c.id}>
                 <CommunityImage name={c.nom} context={c.domaine ?? ""} />
                 <div className="record-card-copy">
                   <strong>{c.nom}</strong>

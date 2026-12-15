@@ -2,15 +2,15 @@
 
 :root {
   color-scheme: dark;
-  --ink: #edf5ff;
-  --muted: #91a3bd;
-  --line: rgba(149, 183, 227, 0.16);
-  --panel: rgba(13, 24, 43, 0.76);
-  --panel-bright: rgba(19, 34, 58, 0.92);
-  --cyan: #66e4ee;
-  --blue: #729bff;
-  --lime: #c3f28a;
-  --violet: #ad9bff;
+  --ink: #fff6ec;
+  --muted: #b9ac9c;
+  --line: rgba(234, 199, 158, 0.17);
+  --panel: rgba(28, 24, 34, 0.76);
+  --panel-bright: rgba(38, 31, 42, 0.92);
+  --cyan: #f0bf7a;
+  --blue: #afa0ef;
+  --lime: #b8d8a4;
+  --violet: #e6a3ca;
 }
 
 * {
@@ -19,7 +19,7 @@
 
 html {
   min-height: 100%;
-  background: #070b13;
+  background: #100e13;
 }
 
 body {
@@ -27,9 +27,9 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 82% 4%, rgba(35, 91, 128, 0.22), transparent 34rem),
-    radial-gradient(ellipse at 8% 42%, rgba(58, 53, 117, 0.18), transparent 32rem),
-    #070b13;
+    radial-gradient(ellipse at 82% 4%, rgba(166, 112, 74, 0.2), transparent 34rem),
+    radial-gradient(ellipse at 8% 42%, rgba(112, 77, 124, 0.2), transparent 32rem),
+    #100e13;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -39,12 +39,10 @@ body::before {
   position: fixed;
   z-index: -1;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(139, 179, 226, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 179, 226, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background:
+    radial-gradient(circle at 16% 28%, rgba(240, 191, 122, 0.07), transparent 27rem),
+    radial-gradient(circle at 88% 82%, rgba(175, 160, 239, 0.07), transparent 25rem);
   content: "";
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
   pointer-events: none;
 }
 
@@ -102,9 +100,9 @@ button {
   height: 46px;
   flex: none;
   overflow: hidden;
-  border: 1px solid rgba(102, 228, 238, 0.52);
+  border: 1px solid rgba(240, 191, 122, 0.45);
   border-radius: 14px;
-  box-shadow: 0 0 24px rgba(67, 207, 220, 0.14);
+  box-shadow: 0 0 24px rgba(232, 167, 103, 0.12);
   object-fit: cover;
 }
 
@@ -152,12 +150,7 @@ button {
 }
 
 .access-state::before {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 12px var(--lime);
-  content: "";
+  content: none;
 }
 
 .logout-form {
@@ -202,8 +195,8 @@ button {
 
 .portal-nav-link:hover,
 .portal-nav-link:focus-visible {
-  border-color: rgba(102, 228, 238, 0.2);
-  background: rgba(102, 228, 238, 0.08);
+  border-color: rgba(240, 191, 122, 0.24);
+  background: rgba(240, 191, 122, 0.08);
   color: var(--cyan);
   outline: none;
 }
@@ -217,6 +210,8 @@ button {
 .page-heading .eyebrow {
   margin: 0 0 7px;
   color: var(--cyan);
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .page-heading h1 {
@@ -228,7 +223,9 @@ button {
 .page-heading-meta {
   display: none;
   color: #7185a3;
+  letter-spacing: 0.02em;
   text-align: right;
+  text-transform: none;
 }
 
 .portal-content {
@@ -263,7 +260,7 @@ button {
 .ai-summary {
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(18, 31, 51, 0.89), rgba(11, 18, 31, 0.83));
+  background: linear-gradient(145deg, rgba(35, 30, 39, 0.92), rgba(22, 19, 27, 0.88));
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16), inset 0 1px rgba(255, 255, 255, 0.035);
   backdrop-filter: blur(16px);
 }
@@ -301,7 +298,7 @@ button {
   padding: 12px 13px;
   border: 1px solid rgba(148, 174, 211, 0.2);
   border-radius: 11px;
-  background: rgba(5, 11, 21, 0.72);
+  background: rgba(15, 13, 18, 0.76);
   color: var(--ink);
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
@@ -323,9 +320,9 @@ button {
 .page-form textarea:focus,
 .login-card input:focus,
 .login-card select:focus {
-  border-color: rgba(102, 228, 238, 0.68);
-  background: rgba(7, 16, 29, 0.96);
-  box-shadow: 0 0 0 3px rgba(102, 228, 238, 0.1);
+  border-color: rgba(240, 191, 122, 0.7);
+  background: rgba(20, 17, 22, 0.98);
+  box-shadow: 0 0 0 3px rgba(240, 191, 122, 0.11);
 }
 
 .page-form select,
@@ -360,11 +357,11 @@ button {
   justify-content: center;
   gap: 10px;
   padding: 0 17px;
-  border: 1px solid rgba(123, 236, 241, 0.52);
+  border: 1px solid rgba(245, 208, 164, 0.58);
   border-radius: 11px;
-  background: linear-gradient(110deg, #70e4e6, #a4f0d7);
-  box-shadow: 0 7px 26px rgba(77, 220, 219, 0.15);
-  color: #07151b;
+  background: linear-gradient(110deg, #efb877, #f3d09f);
+  box-shadow: 0 7px 26px rgba(215, 151, 92, 0.16);
+  color: #25170d;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -376,7 +373,7 @@ button {
 .login-card button:hover,
 .landing-cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 30px rgba(77, 220, 219, 0.24);
+  box-shadow: 0 10px 30px rgba(215, 151, 92, 0.25);
   filter: brightness(1.05);
 }
 
@@ -395,6 +392,48 @@ button {
   font-size: 13px;
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+
+.record-card--image {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+  padding: 11px;
+}
+
+.record-card-copy {
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.community-image {
+  position: relative;
+  width: 96px;
+  height: 84px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid rgba(244, 224, 195, 0.13);
+  border-radius: 12px;
+  background: #29232b;
+}
+
+.community-image--poster {
+  background: #eae5dc;
+}
+
+.community-image--photo {
+  background: #27302c;
+}
+
+.community-image-photo {
+  padding: 5px;
+  object-fit: contain;
+}
+
+.community-image--photo .community-image-photo {
+  padding: 0;
+  object-fit: cover;
 }
 
 .record-card strong {
@@ -437,8 +476,8 @@ button {
 }
 
 .status-badge--active {
-  border-color: rgba(195, 242, 138, 0.32);
-  background: rgba(155, 218, 112, 0.1);
+  border-color: rgba(184, 216, 164, 0.34);
+  background: rgba(184, 216, 164, 0.1);
   color: var(--lime);
 }
 
@@ -455,8 +494,8 @@ button {
 }
 
 .info-badge {
-  border-color: rgba(102, 228, 238, 0.24);
-  background: rgba(102, 228, 238, 0.08);
+  border-color: rgba(240, 191, 122, 0.28);
+  background: rgba(240, 191, 122, 0.09);
   color: var(--cyan);
 }
 
@@ -499,7 +538,7 @@ button {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(102, 228, 238, 0.06);
+  background: rgba(240, 191, 122, 0.07);
   color: var(--cyan);
   font-size: 12px;
 }
@@ -545,7 +584,7 @@ button {
 .landing-brand-image {
   width: 39px;
   height: 39px;
-  border: 1px solid rgba(102, 228, 238, 0.45);
+  border: 1px solid rgba(240, 191, 122, 0.4);
   border-radius: 12px;
   object-fit: cover;
 }
@@ -568,9 +607,9 @@ button {
 
 .landing-top-link {
   padding: 10px 13px;
-  border: 1px solid rgba(102, 228, 238, 0.35);
+  border: 1px solid rgba(240, 191, 122, 0.34);
   border-radius: 10px;
-  background: rgba(102, 228, 238, 0.07);
+  background: rgba(240, 191, 122, 0.08);
   color: var(--cyan);
   font-size: 11px;
   font-weight: 700;
@@ -602,7 +641,7 @@ button {
 .landing-visual::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(6, 11, 20, 0.97) 0%, rgba(6, 11, 20, 0.78) 50%, rgba(6, 11, 20, 0.16) 100%), linear-gradient(0deg, rgba(6, 11, 20, 0.92), transparent 52%);
+  background: linear-gradient(90deg, rgba(12, 10, 14, 0.94) 0%, rgba(12, 10, 14, 0.72) 50%, rgba(12, 10, 14, 0.12) 100%), linear-gradient(0deg, rgba(12, 10, 14, 0.88), transparent 52%);
   content: "";
 }
 
@@ -661,7 +700,7 @@ button {
   padding: 0 14px;
   border: 1px solid rgba(196, 211, 232, 0.23);
   border-radius: 11px;
-  background: rgba(8, 15, 26, 0.56);
+  background: rgba(18, 15, 21, 0.62);
   color: #e2ebf7;
   font-size: 12px;
 }
@@ -679,7 +718,7 @@ button {
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 15px;
-  background: rgba(12, 22, 38, 0.72);
+  background: rgba(27, 23, 31, 0.76);
 }
 
 .overview-index {
@@ -741,7 +780,7 @@ button {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 15px;
-  background: rgba(15, 25, 42, 0.8);
+  background: rgba(27, 23, 31, 0.84);
 }
 
 .ecosystem-art {
@@ -751,7 +790,7 @@ button {
   place-items: center;
   overflow: hidden;
   padding: 10px;
-  background: #0b111c;
+  background: #17141a;
 }
 
 .ecosystem-art--light {
@@ -805,7 +844,7 @@ button {
   padding: 23px;
   border: 1px solid var(--line);
   border-radius: 21px;
-  background: linear-gradient(145deg, rgba(18, 31, 51, 0.93), rgba(10, 17, 29, 0.93));
+  background: linear-gradient(145deg, rgba(35, 30, 39, 0.95), rgba(22, 19, 27, 0.95));
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
 }
 
