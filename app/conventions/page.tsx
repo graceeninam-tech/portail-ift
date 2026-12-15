@@ -1,8 +1,17 @@
+import { Suspense } from "react";
 import Cadre from "../cadre";
 import { ajouterConvention } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
-export default async function Conventions() {
+export default function Conventions() {
+  return (
+    <Suspense fallback={<p className="p-4">Chargement des conventions…</p>}>
+      <ContenuConventions />
+    </Suspense>
+  );
+}
+
+async function ContenuConventions() {
   const role = await utilisateur(true);
   const communautes = await db()`select id, nom from communautes order by id`;
   const liste = await db()`select v.id, v.objet, c.nom, to_char(v.date_echeance, 'DD/MM/YYYY') as fin, (v.date_echeance - current_date) as reste

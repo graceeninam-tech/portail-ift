@@ -1,8 +1,17 @@
+import { Suspense } from "react";
 import Cadre from "../cadre";
 import { ajouterCommunaute } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
-export default async function Communautes() {
+export default function Communautes() {
+  return (
+    <Suspense fallback={<p className="p-4">Chargement des communautés…</p>}>
+      <ContenuCommunautes />
+    </Suspense>
+  );
+}
+
+async function ContenuCommunautes() {
   const role = await utilisateur(true);
   const liste = await db()`select * from communautes order by id`;
   return (

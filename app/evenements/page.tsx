@@ -1,8 +1,17 @@
+import { Suspense } from "react";
 import Cadre from "../cadre";
 import { ajouterEvenement } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
-export default async function Evenements() {
+export default function Evenements() {
+  return (
+    <Suspense fallback={<p className="p-4">Chargement des événements…</p>}>
+      <ContenuEvenements />
+    </Suspense>
+  );
+}
+
+async function ContenuEvenements() {
   const role = await utilisateur();
   const seul = role === "admin" ? 0 : 1;
   const communautes = await db()`select id, nom from communautes order by id`;

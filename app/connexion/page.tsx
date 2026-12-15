@@ -1,6 +1,17 @@
+import { Suspense } from "react";
 import { connecter } from "../actions";
 
-export default async function Connexion({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
+type Props = { searchParams: Promise<{ erreur?: string }> };
+
+export default function Page({ searchParams }: Props) {
+  return (
+    <Suspense fallback={<p className="p-6">Chargement…</p>}>
+      <Connexion searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Connexion({ searchParams }: Props) {
   const { erreur } = await searchParams;
   return (
     <main className="max-w-sm mx-auto p-6">

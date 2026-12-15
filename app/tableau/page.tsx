@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Cadre from "../cadre";
 import { db, utilisateur } from "@/lib/base";
 
@@ -17,7 +18,17 @@ async function bilanIA(chiffres: string) {
   }
 }
 
-export default async function Tableau({ searchParams }: { searchParams: Promise<{ bilan?: string }> }) {
+type Props = { searchParams: Promise<{ bilan?: string }> };
+
+export default function Tableau({ searchParams }: Props) {
+  return (
+    <Suspense fallback={<p className="p-4">Chargement du tableau de bord…</p>}>
+      <ContenuTableau searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ContenuTableau({ searchParams }: Props) {
   const role = await utilisateur();
   const [s] = await db()`select (select count(*) from communautes) as c, count(*) as e, coalesce(sum(participants), 0) as p from evenements`;
   const { bilan } = await searchParams;
