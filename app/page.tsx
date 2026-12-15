@@ -90,7 +90,7 @@ export default function Accueil() {
 
       <footer className="landing-footer">
         <span>IFT-CHRONO / PORTAIL COMMUNAUTAIRE</span>
-        <span>INSTITUT FRANÇAIS DU TOGO</span>
+        <Link href="/mentions-legales">Mentions légales et données</Link>
       </footer>
     </main>
   );

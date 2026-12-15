@@ -36,7 +36,7 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
       <div className="portal-content">{children}</div>
       <footer className="portal-footer">
         <span>IFT / CHRONO</span>
-        <span>Communautés · événements · impact</span>
+        <Link href="/mentions-legales" className="footer-link">Mentions légales et données</Link>
       </footer>
     </main>
   );

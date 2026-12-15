@@ -10,5 +10,14 @@ Next.js, TypeScript, Neon Postgres, Vercel.
 ## Déploiement
 Importer le dépôt dans Vercel et ajouter les mêmes variables.
 
+## Accès et données
+- Visiteur : accès public à l’accueil et aux mentions légales uniquement.
+- Admin Institut : accès aux communautés, conventions, journal et export.
+- Responsable communauté : compte de démonstration partagé, limité à la communauté n° 1.
+- Les conventions et le journal sont protégés côté serveur, pas seulement masqués dans la navigation.
+- Le lieu des événements est indiqué dans le compte rendu, car le schéma actuel ne comporte pas de colonne dédiée.
+- L’index unique `evenements_atelier_notion_unique` et le contrôle du formulaire empêchent de recréer un doublon exact « Atelier Notion ».
+- La page `/mentions-legales` décrit les données du prototype. Son contact, les transferts, les bases légales et les procédures doivent être validés par l’Institut avant production.
+
 ## Limites du MVP
-Un compte partagé par rôle ; le responsable de démonstration gère la communauté n° 1. Modification, suppression des données et comptes individuels restent à faire.
+Un compte partagé par rôle ; le responsable de démonstration gère la communauté n° 1. La purge des données à la clôture du pilote est manuelle. Modification, suppression générale des données et comptes individuels restent à faire.

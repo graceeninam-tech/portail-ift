@@ -4,15 +4,18 @@ import CommunityImage from "../community-image";
 import { ajouterEvenement } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
-export default function Evenements() {
+type Props = { searchParams: Promise<{ erreur?: string }> };
+
+export default function Evenements({ searchParams }: Props) {
   return (
     <Suspense fallback={<p className="p-4">Chargement des événements…</p>}>
-      <ContenuEvenements />
+      <ContenuEvenements searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function ContenuEvenements() {
+async function ContenuEvenements({ searchParams }: Props) {
+  const { erreur } = await searchParams;
   const role = await utilisateur();
   const seul = role === "admin" ? 0 : 1;
   const communautes = await db()`select id, nom from communautes order by id`;
@@ -24,12 +27,16 @@ async function ContenuEvenements() {
       <div className="page-content">
         <section className="page-form">
           <h2>Enregistrer une activité</h2>
+          {erreur === "atelier-notion-existe" && (
+            <p className="form-note form-note--error">L’événement Atelier Notion est déjà enregistré. La fiche existante a été conservée.</p>
+          )}
           <form action={ajouterEvenement}>
             {role === "admin" && <select name="communaute">{communautes.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>}
             <input name="titre" placeholder="Titre" required />
             <input name="date" type="date" required />
             <input name="participants" type="number" min="0" placeholder="Nombre de participants" />
-            <textarea name="compte_rendu" placeholder="Compte rendu" />
+            <textarea name="compte_rendu" placeholder="Lieu et compte rendu" />
+            <p className="form-note">Ajoute le lieu et les informations utiles, sans données personnelles sur les participants.</p>
             <button>Ajouter l’événement <span aria-hidden="true">+</span></button>
           </form>
         </section>

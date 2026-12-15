@@ -31,7 +31,10 @@ async function Connexion({ searchParams }: Props) {
           <input name="motdepasse" type="password" placeholder="Mot de passe" required />
           <button>Se connecter <span aria-hidden="true">↗</span></button>
         </form>
-        <Link href="/" className="login-back">← Retour à l’accueil</Link>
+        <div className="login-links">
+          <Link href="/" className="login-back">← Retour à l’accueil</Link>
+          <Link href="/mentions-legales" className="login-back">Mentions légales</Link>
+        </div>
       </section>
     </main>
   );

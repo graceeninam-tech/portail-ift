@@ -9,7 +9,10 @@ const texte = (f: FormData, nom: string) => String(f.get(nom) ?? "").trim().slic
 export async function connecter(f: FormData) {
   const role = texte(f, "role") === "admin" ? "admin" : "responsable";
   const attendu = role === "admin" ? process.env.ADMIN_PASSWORD : process.env.RESP_PASSWORD;
-  if (!attendu || texte(f, "motdepasse") !== attendu) redirect("/connexion?erreur=1");
+  if (!attendu || texte(f, "motdepasse") !== attendu) {
+    await journaliser(role, "Échec de connexion");
+    redirect("/connexion?erreur=1");
+  }
   const valeur = role + "." + (Date.now() + 8 * 3600 * 1000);
   (await cookies()).set("session", valeur + "." + signer(valeur), {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/",
@@ -19,7 +22,9 @@ export async function connecter(f: FormData) {
 }
 
 export async function deconnecter() {
+  const qui = await utilisateur();
   (await cookies()).delete("session");
+  await journaliser(qui, "Déconnexion");
   redirect("/");
 }
 
@@ -36,10 +41,19 @@ export async function ajouterEvenement(f: FormData) {
   const qui = await utilisateur();
   // Le responsable de démonstration gère uniquement la communauté n° 1
   const communaute = qui === "admin" ? Number(f.get("communaute")) : 1;
-  if (!communaute || !texte(f, "titre") || !texte(f, "date")) return;
+  const titre = texte(f, "titre");
+  const date = texte(f, "date");
+  if (!communaute || !titre || !date) return;
+  if (titre.toLowerCase() === "atelier notion") {
+    const existant = await db()`select id from evenements where lower(btrim(titre)) = 'atelier notion' limit 1`;
+    if (existant.length) {
+      await journaliser(qui, "Tentative de doublon Atelier Notion");
+      redirect("/evenements?erreur=atelier-notion-existe");
+    }
+  }
   await db()`insert into evenements (communaute_id, titre, date_evenement, participants, compte_rendu)
-    values (${communaute}, ${texte(f, "titre")}, ${texte(f, "date")}, ${Math.max(0, Number(f.get("participants")) || 0)}, ${texte(f, "compte_rendu")})`;
-  await journaliser(qui, "Ajout événement : " + texte(f, "titre"));
+    values (${communaute}, ${titre}, ${date}, ${Math.max(0, Number(f.get("participants")) || 0)}, ${texte(f, "compte_rendu")})`;
+  await journaliser(qui, "Ajout événement : " + titre);
   revalidatePath("/evenements");
 }
 
