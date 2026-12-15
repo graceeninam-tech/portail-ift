@@ -37,21 +37,33 @@ async function ContenuTableau({ searchParams }: Props) {
   const cartes = [["Communautés", s.c], ["Événements", s.e], ["Participations", s.p]];
   return (
     <Cadre role={role} titre="Tableau de bord">
-      <div className="grid grid-cols-3 gap-2">
-        {cartes.map(([nom, n]) => (
-          <div key={String(nom)} className="border rounded-lg p-3">
-            <p className="text-3xl font-bold text-blue-700">{String(n)}</p>
-            <p className="text-sm">{String(nom)}</p>
+      <div className="page-content page-content--wide">
+        <section className="glass-panel">
+          <h2>Vue d’ensemble <span className="info-badge">Temps réel</span></h2>
+          <div className="metrics-grid">
+            {cartes.map(([nom, n], index) => (
+              <article className="metric-card" key={String(nom)}>
+                <p className="eyebrow">0{index + 1} / INDICATEUR</p>
+                <p className="metric-value">{String(n)}</p>
+                <p className="metric-label">{String(nom)}</p>
+              </article>
+            ))}
           </div>
-        ))}
+          {role === "admin" && (
+            <div className="dashboard-actions">
+              <a href="/tableau?bilan=1" className="dashboard-link">Générer le bilan avec l’IA ↗</a>
+              <a href="/export" className="dashboard-link">Exporter en CSV ↓</a>
+            </div>
+          )}
+        </section>
+        {resume && (
+          <section className="ai-summary">
+            <span className="eyebrow">Bilan assisté</span>
+            <div>{resume}</div>
+            <small>Texte généré par IA, à relire.</small>
+          </section>
+        )}
       </div>
-      {role === "admin" && (
-        <p className="flex flex-wrap gap-4 mt-4 text-blue-700">
-          <a href="/tableau?bilan=1">Générer le bilan avec l’IA</a>
-          <a href="/export">Exporter en CSV</a>
-        </p>
-      )}
-      {resume && <div className="border rounded-lg p-3 mt-4 whitespace-pre-wrap">{resume}<p className="text-sm text-slate-500 mt-2">Texte généré par IA, à relire.</p></div>}
     </Cadre>
   );
 }

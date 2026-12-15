@@ -18,18 +18,36 @@ async function ContenuConventions() {
     from conventions v join communautes c on c.id = v.communaute_id order by v.date_echeance`;
   return (
     <Cadre role={role} titre="Conventions">
-      <form action={ajouterConvention}>
-        <select name="communaute">{communautes.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>
-        <input name="objet" placeholder="Objet de la convention" required />
-        <label>Signature <input name="signature" type="date" required /></label>
-        <label>Échéance <input name="echeance" type="date" required /></label>
-        <button>Ajouter</button>
-      </form>
-      <ul>{liste.map((v) => (
-        <li key={v.id}><b>{v.objet}</b> · {v.nom} · échéance {v.fin}{" "}
-          {v.reste < 0 ? <span className="text-red-700">Expirée</span> : v.reste <= 60 ? <span className="text-orange-700">Expire dans {v.reste} jours</span> : <span className="text-green-700">En cours</span>}
-        </li>
-      ))}</ul>
+      <div className="page-content">
+        <section className="page-form">
+          <h2>Nouvelle convention</h2>
+          <form action={ajouterConvention}>
+            <select name="communaute">{communautes.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>
+            <input name="objet" placeholder="Objet de la convention" required />
+            <label>Signature <input name="signature" type="date" required /></label>
+            <label>Échéance <input name="echeance" type="date" required /></label>
+            <button>Enregistrer <span aria-hidden="true">+</span></button>
+          </form>
+        </section>
+        <section className="glass-panel">
+          <h2>Suivi des échéances <span className="info-badge">{liste.length} conventions</span></h2>
+          <ul className="record-list">
+            {liste.map((v) => (
+              <li className="record-card" key={v.id}>
+                <div className="convention-heading">
+                  <strong>{v.objet}</strong>
+                  {v.reste < 0
+                    ? <span className="status-badge status-badge--expired">Expirée</span>
+                    : v.reste <= 60
+                      ? <span className="status-badge status-badge--soon">Expire dans {v.reste} jours</span>
+                      : <span className="status-badge status-badge--active">En cours</span>}
+                </div>
+                <div className="record-meta">{v.nom} · échéance {v.fin}</div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </Cadre>
   );
 }

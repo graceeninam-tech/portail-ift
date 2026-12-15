@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { deconnecter } from "./actions";
 import type { Role } from "@/lib/base";
@@ -6,13 +7,37 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
   const liens = [["/tableau", "Tableau de bord"], ["/evenements", "Événements"]];
   if (role === "admin") liens.push(["/communautes", "Communautés"], ["/conventions", "Conventions"], ["/journal", "Journal"]);
   return (
-    <main className="max-w-3xl mx-auto p-4">
-      <nav className="flex flex-wrap gap-3 items-center border-b pb-3">
-        {liens.map(([href, nom]) => <Link key={href} href={href} className="text-blue-700">{nom}</Link>)}
-        <form action={deconnecter}><button>Quitter</button></form>
+    <main className="portal-shell">
+      <header className="portal-header">
+        <Link href="/" className="portal-brand">
+          <Image src="/ift.webp" alt="Institut français du Togo" width={92} height={92} className="brand-mark" />
+          <span className="brand-copy">
+            <strong>IFT / CHRONO</strong>
+            <span>Portail des communautés tech</span>
+          </span>
+        </Link>
+        <div className="portal-account">
+          <span className="access-state">{role === "admin" ? "Accès institut" : "Accès communauté"}</span>
+          <form action={deconnecter} className="logout-form">
+            <button className="logout-button">Déconnexion</button>
+          </form>
+        </div>
+      </header>
+      <nav className="portal-nav" aria-label="Navigation principale">
+        {liens.map(([href, nom]) => <Link key={href} href={href} className="portal-nav-link">{nom}</Link>)}
       </nav>
-      <h1 className="text-2xl font-bold my-4">{titre}</h1>
-      {children}
+      <section className="page-heading">
+        <div>
+          <p className="eyebrow">Espace opérationnel / 2090</p>
+          <h1>{titre}</h1>
+        </div>
+        <span className="page-heading-meta">IFT · Lomé / TG<br />Réseau sécurisé</span>
+      </section>
+      <div className="portal-content">{children}</div>
+      <footer className="portal-footer">
+        <span>IFT / CHRONO</span>
+        <span>Communautés · événements · impact</span>
+      </footer>
     </main>
   );
 }

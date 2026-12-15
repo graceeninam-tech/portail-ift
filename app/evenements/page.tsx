@@ -20,15 +20,31 @@ async function ContenuEvenements() {
     where ${seul} = 0 or c.id = ${seul} order by e.date_evenement desc`;
   return (
     <Cadre role={role} titre="Événements">
-      <form action={ajouterEvenement}>
-        {role === "admin" && <select name="communaute">{communautes.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>}
-        <input name="titre" placeholder="Titre" required />
-        <input name="date" type="date" required />
-        <input name="participants" type="number" min="0" placeholder="Nombre de participants" />
-        <textarea name="compte_rendu" placeholder="Compte rendu" />
-        <button>Ajouter</button>
-      </form>
-      <ul>{liste.map((e) => <li key={e.id}><b>{e.titre}</b> · {e.jour} · {e.nom} · {e.participants} participants<br />{e.compte_rendu}</li>)}</ul>
+      <div className="page-content">
+        <section className="page-form">
+          <h2>Enregistrer une activité</h2>
+          <form action={ajouterEvenement}>
+            {role === "admin" && <select name="communaute">{communautes.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>}
+            <input name="titre" placeholder="Titre" required />
+            <input name="date" type="date" required />
+            <input name="participants" type="number" min="0" placeholder="Nombre de participants" />
+            <textarea name="compte_rendu" placeholder="Compte rendu" />
+            <button>Ajouter l’événement <span aria-hidden="true">+</span></button>
+          </form>
+        </section>
+        <section className="glass-panel">
+          <h2>Chronologie <span className="info-badge">{liste.length} événements</span></h2>
+          <ul className="record-list">
+            {liste.map((e) => (
+              <li className="record-card" key={e.id}>
+                <strong>{e.titre}</strong>
+                <div className="record-meta">{e.jour} · {e.nom} · {e.participants} participants</div>
+                {e.compte_rendu && <p>{e.compte_rendu}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </Cadre>
   );
 }
