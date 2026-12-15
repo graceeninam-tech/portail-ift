@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { connecter } from "../actions";
+import UiIcon from "../ui-icon";
+import ThemeToggle from "../theme-toggle";
 
 type Props = { searchParams: Promise<{ erreur?: string }> };
 
@@ -18,7 +20,10 @@ async function Connexion({ searchParams }: Props) {
   return (
     <main className="login-shell">
       <section className="login-card">
-        <Image src="/ift.webp" alt="" width={92} height={92} className="brand-mark" />
+        <div className="login-card-top">
+          <Image src="/ift.webp" alt="" width={92} height={92} className="brand-mark" />
+          <ThemeToggle />
+        </div>
         <p className="eyebrow">Ravis de vous retrouver</p>
         <h1>Connexion</h1>
         <p>Retrouvez votre espace de suivi des communautés tech de Lomé.</p>
@@ -29,10 +34,10 @@ async function Connexion({ searchParams }: Props) {
             <option value="responsable">Responsable de communauté</option>
           </select>
           <input name="motdepasse" type="password" placeholder="Mot de passe" required />
-          <button>Se connecter <span aria-hidden="true">↗</span></button>
+          <button>Se connecter <UiIcon name="arrow-up-right" /></button>
         </form>
         <div className="login-links">
-          <Link href="/" className="login-back">← Retour à l’accueil</Link>
+          <Link href="/" className="login-back"><UiIcon name="arrow-left" /> Retour à l’accueil</Link>
           <Link href="/mentions-legales" className="login-back">Mentions légales</Link>
         </div>
       </section>

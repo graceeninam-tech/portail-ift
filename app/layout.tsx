@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 
 export const metadata = {
   title: "Espace Communautés — Institut français du Togo",
@@ -7,8 +8,26 @@ export const metadata = {
 
 export default function Racine({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
-      <body>{children}</body>
+    <html lang="fr" suppressHydrationWarning>
+      <body>
+        <Script id="theme-initializer" strategy="beforeInteractive">
+          {`(() => {
+            const key = "ift-color-scheme";
+            let theme;
+            try {
+              const saved = window.localStorage.getItem(key);
+              theme = saved === "light" || saved === "dark"
+                ? saved
+                : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+            } catch (error) {
+              if (!(error instanceof DOMException) || error.name !== "SecurityError") throw error;
+              theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            }
+            document.documentElement.dataset.theme = theme;
+          })();`}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }

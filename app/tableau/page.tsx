@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Cadre from "../cadre";
 import { db, utilisateur } from "@/lib/base";
+import UiIcon from "../ui-icon";
 
 async function bilanIA(chiffres: string) {
   const cle = process.env.GEMINI_API_KEY;
@@ -51,8 +52,8 @@ async function ContenuTableau({ searchParams }: Props) {
           </div>
           {role === "admin" && (
             <div className="dashboard-actions">
-              <a href="/tableau?bilan=1" className="dashboard-link">Générer le bilan avec l’IA ↗</a>
-              <a href="/export" className="dashboard-link">Exporter en CSV ↓</a>
+              <a href="/tableau?bilan=1" className="dashboard-link">Générer le bilan avec l’IA <UiIcon name="arrow-up-right" /></a>
+              <a href="/export" className="dashboard-link">Exporter en CSV <UiIcon name="arrow-down" /></a>
             </div>
           )}
         </section>

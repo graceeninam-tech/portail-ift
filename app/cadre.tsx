@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { deconnecter } from "./actions";
 import type { Role } from "@/lib/base";
+import ThemeToggle from "./theme-toggle";
 
 export default function Cadre({ role, titre, children }: { role: Role; titre: string; children: React.ReactNode }) {
   const liens = [["/tableau", "Tableau de bord"], ["/evenements", "Événements"]];
@@ -18,9 +19,12 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
         </Link>
         <div className="portal-account">
           <span className="access-state">{role === "admin" ? "Institut français" : "Communauté"}</span>
-          <form action={deconnecter} className="logout-form">
-            <button className="logout-button">Déconnexion</button>
-          </form>
+          <div className="portal-account-actions">
+            <ThemeToggle />
+            <form action={deconnecter} className="logout-form">
+              <button className="logout-button">Déconnexion</button>
+            </form>
+          </div>
         </div>
       </header>
       <nav className="portal-nav" aria-label="Navigation principale">

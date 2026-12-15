@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import UiIcon from "./ui-icon";
 
 export type NetworkCommunity = {
   nom: string;
@@ -105,7 +106,7 @@ export default function CommunityNetwork({ communities }: { communities: Network
                 </h2>
               </div>
               <button type="button" className="network-dialog-close" onClick={fermer} aria-label="Fermer la fenêtre">
-                <span aria-hidden="true">×</span>
+                <UiIcon name="x" size={18} />
               </button>
             </div>
 
@@ -122,7 +123,7 @@ export default function CommunityNetwork({ communities }: { communities: Network
                   <p>Les activités enregistrées sont consultables après connexion, selon les droits de votre compte.</p>
                 </section>
                 <Link href="/connexion" className="landing-cta">
-                  Se connecter pour consulter les événements <span aria-hidden="true">↗</span>
+                  Se connecter pour consulter les événements <UiIcon name="arrow-up-right" />
                 </Link>
               </>
             ) : (
@@ -132,7 +133,7 @@ export default function CommunityNetwork({ communities }: { communities: Network
                 </div>
                 <p id="network-dialog-description" className="network-dialog-description">{descriptionHote}</p>
                 <Link href="/mentions-legales" className="landing-secondary">
-                  Mentions légales et données <span aria-hidden="true">↗</span>
+                  Mentions légales et données <UiIcon name="arrow-up-right" />
                 </Link>
               </>
             )}

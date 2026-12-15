@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Cadre from "../cadre";
+import UiIcon from "../ui-icon";
 import { ajouterConvention } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
@@ -26,7 +27,7 @@ async function ContenuConventions() {
             <input name="objet" placeholder="Objet de la convention" required />
             <label>Signature <input name="signature" type="date" required /></label>
             <label>Échéance <input name="echeance" type="date" required /></label>
-            <button>Enregistrer <span aria-hidden="true">+</span></button>
+            <button>Enregistrer <UiIcon name="plus" /></button>
           </form>
         </section>
         <section className="glass-panel">

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Cadre from "../cadre";
 import CommunityImage from "../community-image";
+import UiIcon from "../ui-icon";
 import { ajouterEvenement } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
@@ -37,7 +38,7 @@ async function ContenuEvenements({ searchParams }: Props) {
             <input name="participants" type="number" min="0" placeholder="Nombre de participants" />
             <textarea name="compte_rendu" placeholder="Lieu et compte rendu" />
             <p className="form-note">Ajoute le lieu et les informations utiles, sans données personnelles sur les participants.</p>
-            <button>Ajouter l’événement <span aria-hidden="true">+</span></button>
+            <button>Ajouter l’événement <UiIcon name="plus" /></button>
           </form>
         </section>
         <section className="glass-panel">

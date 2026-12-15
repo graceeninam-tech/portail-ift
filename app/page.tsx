@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import CommunityNetwork, { type NetworkCommunity } from "./community-network";
+import UiIcon from "./ui-icon";
+import ThemeToggle from "./theme-toggle";
 
 const reseau: NetworkCommunity[] = [
   {
@@ -51,7 +53,10 @@ export default function Accueil() {
             <span>Institut français du Togo</span>
           </span>
         </Link>
-        <Link href="/connexion" className="landing-top-link">Accéder à l’espace ↗</Link>
+        <div className="landing-top-actions">
+          <ThemeToggle />
+          <Link href="/connexion" className="landing-top-link">Accéder à l’espace <UiIcon name="arrow-up-right" /></Link>
+        </div>
       </header>
 
       <section className="landing-hero">
@@ -74,7 +79,7 @@ export default function Accueil() {
             la tech à Lomé. L’Espace Communautés aide les communautés à se retrouver et à avancer.
           </p>
           <div className="landing-actions">
-            <Link href="/connexion" className="landing-cta">Entrer dans l’espace <span aria-hidden="true">↗</span></Link>
+            <Link href="/connexion" className="landing-cta">Entrer dans l’espace <UiIcon name="arrow-up-right" /></Link>
             <a href="#reseau" className="landing-secondary">Explorer le réseau</a>
           </div>
         </div>

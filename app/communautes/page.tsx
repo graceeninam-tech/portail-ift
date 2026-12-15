@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Cadre from "../cadre";
 import CommunityImage from "../community-image";
+import UiIcon from "../ui-icon";
 import { ajouterCommunaute } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
@@ -26,7 +27,7 @@ async function ContenuCommunautes() {
             <input name="referent_nom" placeholder="Nom du référent" />
             <input name="referent_email" type="email" placeholder="Email du référent" />
             <label><input type="checkbox" name="consentement" required /> Le référent consent à l’enregistrement de ses données</label>
-            <button>Ajouter la communauté <span aria-hidden="true">+</span></button>
+            <button>Ajouter la communauté <UiIcon name="plus" /></button>
           </form>
         </section>
         <section className="glass-panel">
