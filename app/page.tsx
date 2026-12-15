@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import CommunityNetwork, { type NetworkCommunity } from "./community-network";
 
-const reseau = [
+const reseau: NetworkCommunity[] = [
   {
     nom: "DevFest Lomé",
     categorie: "DÉVELOPPEURS GOOGLE (GDG)",
@@ -102,30 +103,7 @@ export default function Accueil() {
           </div>
           <span>LOMÉ / TG</span>
         </div>
-        <div className="ecosystem-grid">
-          {reseau.map((item) => (
-            <article className="ecosystem-card" key={item.nom}>
-              <div className={item.style}>
-                <Image src={item.image} alt={item.nom} fill sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 180px" className="ecosystem-image" />
-              </div>
-              <div className="ecosystem-copy">
-                <strong>{item.nom}</strong>
-                <span className="asset-caption">{item.categorie}</span>
-                <p className="ecosystem-description">{item.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <aside className="host-card" aria-label="Institution hôte">
-          <div className="ecosystem-art ecosystem-art--host">
-            <Image src="/ift.webp" alt="" fill sizes="100px" className="ecosystem-image" />
-          </div>
-          <div className="host-copy">
-            <span className="asset-caption">INSTITUTION HÔTE</span>
-            <strong>Institut français du Togo</strong>
-            <p>L’Institut français du Togo accueille et accompagne les rencontres des communautés de l’écosystème tech à Lomé.</p>
-          </div>
-        </aside>
+        <CommunityNetwork communities={reseau} />
       </section>
 
       <footer className="landing-footer">
