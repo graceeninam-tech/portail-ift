@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Cadre from "../cadre";
+import CommunityImage from "../community-image";
 import { ajouterEvenement } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
@@ -33,13 +34,16 @@ async function ContenuEvenements() {
           </form>
         </section>
         <section className="glass-panel">
-          <h2>Chronologie <span className="info-badge">{liste.length} événements</span></h2>
+          <h2>Les rendez-vous <span className="info-badge">{liste.length} événements</span></h2>
           <ul className="record-list">
             {liste.map((e) => (
               <li className="record-card" key={e.id}>
-                <strong>{e.titre}</strong>
-                <div className="record-meta">{e.jour} · {e.nom} · {e.participants} participants</div>
-                {e.compte_rendu && <p>{e.compte_rendu}</p>}
+                <CommunityImage name={e.nom} context={e.titre} />
+                <div className="record-card-copy">
+                  <strong>{e.titre}</strong>
+                  <div className="record-meta">{e.jour} · {e.nom} · {e.participants} participants</div>
+                  {e.compte_rendu && <p>{e.compte_rendu}</p>}
+                </div>
               </li>
             ))}
           </ul>

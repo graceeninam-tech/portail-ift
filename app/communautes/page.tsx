@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Cadre from "../cadre";
+import CommunityImage from "../community-image";
 import { ajouterCommunaute } from "../actions";
 import { db, utilisateur } from "@/lib/base";
 
@@ -29,13 +30,16 @@ async function ContenuCommunautes() {
           </form>
         </section>
         <section className="glass-panel">
-          <h2>Réseau enregistré <span className="info-badge">{liste.length} actives</span></h2>
+          <h2>Les communautés <span className="info-badge">{liste.length} au rendez-vous</span></h2>
           <ul className="record-list">
             {liste.map((c) => (
               <li className="record-card" key={c.id}>
-                <strong>{c.nom}</strong>
-                <p>{c.domaine || "Communauté tech"}{c.referent_nom ? ` · ${c.referent_nom}` : ""}</p>
-                {c.referent_email && <div className="record-meta">{c.referent_email}</div>}
+                <CommunityImage name={c.nom} context={c.domaine ?? ""} />
+                <div className="record-card-copy">
+                  <strong>{c.nom}</strong>
+                  <p>{c.domaine || "Communauté tech"}{c.referent_nom ? ` · ${c.referent_nom}` : ""}</p>
+                  {c.referent_email && <div className="record-meta">{c.referent_email}</div>}
+                </div>
               </li>
             ))}
           </ul>
