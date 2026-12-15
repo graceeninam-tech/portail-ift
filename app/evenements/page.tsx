@@ -1,0 +1,25 @@
+import Cadre from "../cadre";
+import { ajouterEvenement } from "../actions";
+import { db, utilisateur } from "@/lib/base";
+
+export default async function Evenements() {
+  const role = await utilisateur();
+  const seul = role === "admin" ? 0 : 1;
+  const communautes = await db()`select id, nom from communautes order by id`;
+  const liste = await db()`select e.id, e.titre, e.participants, e.compte_rendu, c.nom, to_char(e.date_evenement, 'DD/MM/YYYY') as jour
+    from evenements e join communautes c on c.id = e.communaute_id
+    where ${seul} = 0 or c.id = ${seul} order by e.date_evenement desc`;
+  return (
+    <Cadre role={role} titre="Événements">
+      <form action={ajouterEvenement}>
+        {role === "admin" && <select name="communaute">{communautes.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}</select>}
+        <input name="titre" placeholder="Titre" required />
+        <input name="date" type="date" required />
+        <input name="participants" type="number" min="0" placeholder="Nombre de participants" />
+        <textarea name="compte_rendu" placeholder="Compte rendu" />
+        <button>Ajouter</button>
+      </form>
+      <ul>{liste.map((e) => <li key={e.id}><b>{e.titre}</b> · {e.jour} · {e.nom} · {e.participants} participants<br />{e.compte_rendu}</li>)}</ul>
+    </Cadre>
+  );
+}
