@@ -2,12 +2,41 @@ import Image from "next/image";
 import Link from "next/link";
 
 const reseau = [
-  { nom: "DevFest Lomé", categorie: "GDG", image: "/gdg.jpg", style: "ecosystem-art" },
-  { nom: "Notion Togo Meetup", categorie: "COMMUNAUTÉ", image: "/notion.jpg", style: "ecosystem-art ecosystem-art--light" },
-  { nom: "Les Pros de la Tech", categorie: "PROSTECH", image: "/prostech.jpg", style: "ecosystem-art" },
-  { nom: "PyCon Togo 2026", categorie: "PYCON", image: "/pycon.jpg", style: "ecosystem-art ecosystem-art--light" },
-  { nom: "TDev", categorie: "COMMUNAUTÉ", image: "/tdev.jpg", style: "ecosystem-art" },
-  { nom: "Institut français du Togo", categorie: "PARTENAIRE", image: "/ift.webp", style: "ecosystem-art" },
+  {
+    nom: "DevFest Lomé",
+    categorie: "DÉVELOPPEURS GOOGLE (GDG)",
+    description: "Des développeurs se retrouvent pour partager leurs expériences et explorer les technologies Google.",
+    image: "/gdg.jpg",
+    style: "ecosystem-art",
+  },
+  {
+    nom: "Notion Togo Meetup",
+    categorie: "PRODUCTIVITÉ & OUTILS COLLABORATIFS",
+    description: "Un espace d’échange autour de Notion, de l’organisation du travail et du partage de méthodes.",
+    image: "/notion.jpg",
+    style: "ecosystem-art ecosystem-art--light",
+  },
+  {
+    nom: "Les Pros de la Tech",
+    categorie: "RÉSEAU PROFESSIONNEL",
+    description: "Met en relation les professionnels du numérique et favorise l’entraide dans l’écosystème togolais.",
+    image: "/prostech.jpg",
+    style: "ecosystem-art",
+  },
+  {
+    nom: "PyCon Togo 2026",
+    categorie: "COMMUNAUTÉ PYTHON",
+    description: "Des rencontres et ateliers pour apprendre, pratiquer et partager autour de Python.",
+    image: "/pycon.jpg",
+    style: "ecosystem-art ecosystem-art--light",
+  },
+  {
+    nom: "TDev",
+    categorie: "COMMUNAUTÉ DE DÉVELOPPEURS",
+    description: "Un espace pour échanger sur le développement logiciel, les pratiques et les projets locaux.",
+    image: "/tdev.jpg",
+    style: "ecosystem-art",
+  },
 ];
 
 export default function Accueil() {
@@ -51,18 +80,18 @@ export default function Accueil() {
       </section>
 
       <section className="landing-overview" aria-label="Fonctionnalités du portail">
-        <article className="overview-item">
+        <Link href="/communautes" className="overview-item">
           <span className="overview-index">01 / SE RETROUVER</span>
           <div><strong>Communautés</strong><span>Des personnes qui partagent</span></div>
-        </article>
-        <article className="overview-item">
+        </Link>
+        <Link href="/evenements" className="overview-item">
           <span className="overview-index">02 / PARTAGER</span>
           <div><strong>Événements</strong><span>Des idées qui prennent vie</span></div>
-        </article>
-        <article className="overview-item">
+        </Link>
+        <Link href="/conventions" className="overview-item">
           <span className="overview-index">03 / CONSTRUIRE</span>
           <div><strong>Conventions</strong><span>Des projets qui durent</span></div>
-        </article>
+        </Link>
       </section>
 
       <section className="ecosystem-section" id="reseau">
@@ -82,10 +111,21 @@ export default function Accueil() {
               <div className="ecosystem-copy">
                 <strong>{item.nom}</strong>
                 <span className="asset-caption">{item.categorie}</span>
+                <p className="ecosystem-description">{item.description}</p>
               </div>
             </article>
           ))}
         </div>
+        <aside className="host-card" aria-label="Institution hôte">
+          <div className="ecosystem-art ecosystem-art--host">
+            <Image src="/ift.webp" alt="" fill sizes="100px" className="ecosystem-image" />
+          </div>
+          <div className="host-copy">
+            <span className="asset-caption">INSTITUTION HÔTE</span>
+            <strong>Institut français du Togo</strong>
+            <p>L’Institut français du Togo accueille et accompagne les rencontres des communautés de l’écosystème tech à Lomé.</p>
+          </div>
+        </aside>
       </section>
 
       <footer className="landing-footer">
