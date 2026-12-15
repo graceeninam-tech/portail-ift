@@ -12,8 +12,8 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
         <Link href="/" className="portal-brand">
           <Image src="/ift.webp" alt="Institut français du Togo" width={92} height={92} className="brand-mark" />
           <span className="brand-copy">
-            <strong>IFT / CHRONO</strong>
-            <span>Portail des communautés tech</span>
+            <strong>Espace Institut français</strong>
+            <span>Communautés · Togo</span>
           </span>
         </Link>
         <div className="portal-account">
@@ -28,14 +28,14 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
       </nav>
       <section className="page-heading">
         <div>
-          <p className="eyebrow">Portail de l&apos;Institut français du Togo</p>
+          <p className="eyebrow">Espace Communautés de l&apos;Institut français du Togo</p>
           <h1>{titre}</h1>
         </div>
         <span className="page-heading-meta">Espace Institut français</span>
       </section>
       <div className="portal-content">{children}</div>
       <footer className="portal-footer">
-        <span>IFT / CHRONO</span>
+        <span>Espace Communautés · Institut français du Togo</span>
         <Link href="/mentions-legales" className="footer-link">Mentions légales et données</Link>
       </footer>
     </main>

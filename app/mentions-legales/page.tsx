@@ -1,14 +1,14 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Mentions légales et données | IFT-CHRONO",
+  title: "Mentions légales et données | Espace Communautés — Institut français du Togo",
 };
 
 export default function MentionsLegales() {
   return (
     <main className="legal-shell">
       <header className="legal-header">
-        <Link href="/" className="legal-brand">IFT / CHRONO <span>Retour au portail ↗</span></Link>
+        <Link href="/" className="legal-brand">Espace Institut français <span>Retour à l’accueil ↗</span></Link>
         <p className="eyebrow">Prototype de hackathon</p>
         <h1>Mentions légales<br />et données personnelles</h1>
         <p>Une présentation simple des données utilisées par cette maquette et de leur usage pendant le pilote.</p>
@@ -24,8 +24,8 @@ export default function MentionsLegales() {
 
         <section className="legal-section">
           <h2>Les données utilisées</h2>
-          <p>La maquette peut enregistrer le nom, le domaine et les coordonnées professionnelles d’un référent de communauté, ainsi que son accord. Elle conserve aussi les titres, dates, lieux, comptes rendus et nombres de participants des événements, les informations de convention et les actions réalisées dans le portail.</p>
-          <p>Les comptes rendus d’événement ne doivent pas contenir de noms, coordonnées ou autres informations personnelles sur les participants. Le portail suit des nombres de participation, pas des listes de personnes.</p>
+          <p>La maquette peut enregistrer le nom, le domaine et les coordonnées professionnelles d’un référent de communauté, ainsi que son accord. Elle conserve aussi les titres, dates, lieux, comptes rendus et nombres de participants des événements, les informations de convention et les actions réalisées dans cet espace.</p>
+          <p>Les comptes rendus d’événement ne doivent pas contenir de noms, coordonnées ou autres informations personnelles sur les participants. L’espace suit des nombres de participation, pas des listes de personnes.</p>
         </section>
 
         <section className="legal-section">
@@ -55,7 +55,7 @@ export default function MentionsLegales() {
       </article>
 
       <footer className="legal-footer">
-        <span>IFT-CHRONO · Lomé, Togo</span>
+        <span>Espace Communautés · Lomé, Togo</span>
         <Link href="/">Retour à l’accueil</Link>
       </footer>
     </main>

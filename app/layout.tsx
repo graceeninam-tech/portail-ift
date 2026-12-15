@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "IFT-CHRONO | Communautés tech de Lomé",
-  description: "Le portail des communautés tech de Lomé, animé par l'Institut français du Togo.",
+  title: "Espace Communautés — Institut français du Togo",
+  description: "L’espace des communautés tech de Lomé, animé par l'Institut français du Togo.",
 };
 
 export default function Racine({ children }: { children: React.ReactNode }) {

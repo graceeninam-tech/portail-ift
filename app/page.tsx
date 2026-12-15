@@ -46,11 +46,11 @@ export default function Accueil() {
         <Link href="/" className="landing-brand">
           <Image src="/ift.webp" alt="" width={78} height={78} className="landing-brand-image" />
           <span className="landing-brand-copy">
-            <strong>IFT / CHRONO</strong>
+            <strong>Espace Institut français</strong>
             <span>Institut français du Togo</span>
           </span>
         </Link>
-        <Link href="/connexion" className="landing-top-link">Accès portail ↗</Link>
+        <Link href="/connexion" className="landing-top-link">Accéder à l’espace ↗</Link>
       </header>
 
       <section className="landing-hero">
@@ -70,16 +70,16 @@ export default function Accueil() {
           <h1 className="landing-title">Les idées<br />se <span>rencontrent.</span></h1>
           <p className="landing-description">
             Des personnes curieuses, des idées généreuses et des projets qui font grandir
-            la tech à Lomé. IFT-CHRONO aide les communautés à se retrouver et à avancer.
+            la tech à Lomé. L’Espace Communautés aide les communautés à se retrouver et à avancer.
           </p>
           <div className="landing-actions">
-            <Link href="/connexion" className="landing-cta">Entrer dans le portail <span aria-hidden="true">↗</span></Link>
+            <Link href="/connexion" className="landing-cta">Entrer dans l’espace <span aria-hidden="true">↗</span></Link>
             <a href="#reseau" className="landing-secondary">Explorer le réseau</a>
           </div>
         </div>
       </section>
 
-      <section className="landing-overview" aria-label="Fonctionnalités du portail">
+      <section className="landing-overview" aria-label="Fonctionnalités de l’espace">
         <Link href="/communautes" className="overview-item">
           <span className="overview-index">01 / SE RETROUVER</span>
           <div><strong>Communautés</strong><span>Des personnes qui partagent</span></div>
@@ -129,7 +129,7 @@ export default function Accueil() {
       </section>
 
       <footer className="landing-footer">
-        <span>IFT-CHRONO / PORTAIL COMMUNAUTAIRE</span>
+        <span>ESPACE COMMUNAUTAIRE · INSTITUT FRANÇAIS DU TOGO</span>
         <Link href="/mentions-legales">Mentions légales et données</Link>
       </footer>
     </main>

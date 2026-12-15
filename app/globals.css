@@ -596,6 +596,32 @@ button {
   padding: 18px 0 38px;
 }
 
+.landing-hero,
+.landing-overview,
+.section-heading {
+  animation: reveal-up 600ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.landing-overview {
+  animation-delay: 90ms;
+}
+
+.section-heading {
+  animation-delay: 160ms;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 .landing-topbar {
   justify-content: space-between;
   gap: 12px;
@@ -640,6 +666,14 @@ button {
   color: var(--cyan);
   font-size: 11px;
   font-weight: 700;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.landing-top-link:hover,
+.landing-top-link:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(240, 191, 122, 0.7);
+  background: rgba(240, 191, 122, 0.15);
 }
 
 .landing-hero {
@@ -730,6 +764,14 @@ button {
   background: rgba(18, 15, 21, 0.62);
   color: #e2ebf7;
   font-size: 12px;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.landing-secondary:hover,
+.landing-secondary:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(196, 211, 232, 0.5);
+  background: rgba(32, 29, 37, 0.9);
 }
 
 .landing-overview {
@@ -819,17 +861,44 @@ button {
 }
 
 .ecosystem-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 15px;
   background: rgba(27, 23, 31, 0.84);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  animation: reveal-up 560ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.ecosystem-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.ecosystem-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.ecosystem-card:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.ecosystem-card:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.ecosystem-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(240, 191, 122, 0.48);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
 }
 
 .ecosystem-art {
   position: relative;
   display: grid;
-  height: 86px;
+  height: 130px;
   place-items: center;
   overflow: hidden;
   padding: 10px;
@@ -842,11 +911,18 @@ button {
 
 .ecosystem-image {
   object-fit: contain;
+  transition: transform 360ms ease;
+}
+
+.ecosystem-card:hover .ecosystem-image {
+  transform: scale(1.055);
 }
 
 .ecosystem-copy {
   display: grid;
   gap: 4px;
+  flex: 1;
+  min-height: 150px;
   padding: 11px 12px 12px;
 }
 
@@ -872,6 +948,7 @@ button {
   border-left: 3px solid var(--cyan);
   border-radius: 15px;
   background: rgba(27, 23, 31, 0.84);
+  animation: reveal-up 560ms cubic-bezier(0.2, 0.7, 0.3, 1) 350ms both;
 }
 
 .ecosystem-art--host {
@@ -1160,11 +1237,12 @@ button {
   }
 
   .ecosystem-art {
-    height: 120px;
+    height: 150px;
   }
 
   .ecosystem-copy {
-    padding: 13px 15px 15px;
+    min-height: 160px;
+    padding: 16px;
   }
 
   .login-card {
@@ -1198,21 +1276,21 @@ button {
   }
 
   .ecosystem-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .ecosystem-art {
-    height: 100px;
-    padding: 8px;
+    height: 172px;
+    padding: 12px;
   }
 
   .ecosystem-copy {
-    min-height: 65px;
-    padding: 10px;
+    min-height: 180px;
+    padding: 15px;
   }
 
   .ecosystem-copy strong {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 
@@ -1221,6 +1299,9 @@ button {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
+    transform: none !important;
+    translate: none !important;
   }
 }
