@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import EventPoster from "../event-poster";
 import UiIcon from "../ui-icon";
 import type { EvenementPublic } from "./event-types";
 
@@ -53,25 +53,7 @@ export default function EventExplorer({
   function carteEvenement(event: EvenementPublic) {
     return (
       <li className={`record-card public-event-card${event.aLaUne ? " public-event-card--featured" : ""}`} key={event.id}>
-        {event.banniere && (
-          <a
-            className="event-poster-link"
-            href={event.banniere}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Ouvrir l’affiche de ${event.titre} dans un nouvel onglet`}
-          >
-            <Image
-              className="event-banner"
-              src={event.banniere}
-              alt={`Affiche : ${event.titre}`}
-              width={960}
-              height={540}
-              unoptimized
-            />
-            <span>Ouvrir l’affiche <UiIcon name="arrow-up-right" /></span>
-          </a>
-        )}
+        <EventPoster src={event.banniere} titre={event.titre} communaute={event.communauteNom} />
         <div className="record-card-copy">
           {event.aLaUne && <span className="featured-badge">À la une</span>}
           <h3 className="event-card-title">

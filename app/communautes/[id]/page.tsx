@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cadre from "../../cadre";
 import CommunityImage from "../../community-image";
+import EventPoster from "../../event-poster";
 import PortalLoading from "../../portal-loading";
 import UiIcon from "../../ui-icon";
 import { db, lireBase, utilisateurOptionnel } from "@/lib/base";
@@ -182,12 +182,7 @@ async function ContenuCommunaute({ params }: Props) {
               {evenements.map((event) => (
                 <li className="record-card public-event-card" key={`${event.id}-${event.titre}`}>
                   {event.a_la_une && <span className="featured-badge">À la une</span>}
-                  {event.banniere_url && (
-                    <a className="event-poster-link" href={event.banniere_url} target="_blank" rel="noreferrer">
-                      <Image className="event-banner" src={event.banniere_url} alt={`Affiche : ${event.titre}`} width={960} height={540} unoptimized />
-                      <span>Ouvrir l’affiche <UiIcon name="arrow-up-right" /></span>
-                    </a>
-                  )}
+                  <EventPoster src={event.banniere_url} titre={event.titre} communaute={nom} />
                   <strong><Link href={`/evenements/${event.id}`}>{event.titre}</Link></strong>
                   <div className="record-meta">
                     {event.jour}

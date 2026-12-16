@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cadre from "../../cadre";
+import EventPoster from "../../event-poster";
 import PortalLoading from "../../portal-loading";
 import UiIcon from "../../ui-icon";
 import { db, lireBase, utilisateurOptionnel } from "@/lib/base";
@@ -116,19 +116,14 @@ async function ContenuEvenement({ params }: Props) {
           {theme && <p>{theme}</p>}
           {participantsMaximum > 0 && <p>Jusqu’à {participantsMaximum} personnes attendues.</p>}
           {participants > 0 && <p>{participants} participants.</p>}
-          {affiche && (
-            <a className="event-detail-poster" href={affiche} target="_blank" rel="noreferrer">
-              <Image
-                className="event-banner"
-                src={affiche}
-                alt={`Affiche : ${titre}`}
-                width={1200}
-                height={800}
-                unoptimized
-              />
-              <span>Ouvrir l’affiche originale <UiIcon name="arrow-up-right" /></span>
-            </a>
-          )}
+          <div className="event-detail-poster">
+            <EventPoster
+              src={affiche}
+              titre={titre}
+              communaute={communaute}
+              lienTexte="Ouvrir l’affiche originale"
+            />
+          </div>
           {Number.isSafeInteger(communauteId) && communauteId > 0 && (
             <Link className="dashboard-link" href={`/communautes/${communauteId}`}>
               Voir la communauté <UiIcon name="arrow-up-right" />

@@ -71,12 +71,14 @@
   }
 }
 
-@keyframes beige-star-drift {
+@keyframes star-drift {
   from {
-    background-position: 0 0, 56px 86px, 0 0, 0 0;
+    background-position: 0 0, 56px 86px, 0 0, 0 0, 0 0;
+    background-size: 190px 220px, 260px 280px, 190px 220px, auto, auto;
   }
   to {
-    background-position: 18px 24px, 34px 110px, 0 0, 0 0;
+    background-position: 18px 24px, 34px 110px, 18px 24px, 0 0, 0 0;
+    background-size: 198px 228px, 252px 272px, 198px 228px, auto, auto;
   }
 }
 
@@ -124,7 +126,18 @@ body {
   min-height: 100vh;
   margin: 0;
   overflow-x: clip;
-  background: var(--page-background);
+  background-color: #100e13;
+  background-image:
+    radial-gradient(circle at 18px 24px, rgba(255, 220, 170, 0.82) 0.9px, transparent 1.9px),
+    radial-gradient(circle at 86px 61px, rgba(191, 176, 255, 0.68) 0.9px, transparent 2px),
+    radial-gradient(circle at 18px 24px, rgba(255, 196, 129, 0.2) 2px, transparent 8px),
+    radial-gradient(ellipse at 82% 4%, rgba(166, 112, 74, 0.2), transparent 34rem),
+    radial-gradient(ellipse at 8% 42%, rgba(112, 77, 124, 0.2), transparent 32rem);
+  background-attachment: fixed;
+  background-position: 0 0, 56px 86px, 0 0, 0 0, 0 0;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+  background-size: 190px 220px, 260px 280px, 190px 220px, auto, auto;
+  animation: star-drift 28s ease-in-out infinite alternate;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -1500,9 +1513,78 @@ a:active {
 .event-banner {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   max-height: 280px;
   border-radius: 12px;
   object-fit: cover;
+}
+
+.event-poster-fallback {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 170px;
+  aspect-ratio: 16 / 9;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: clamp(17px, 4vw, 28px);
+  border: 1px solid rgba(134, 221, 202, 0.32);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(134, 221, 202, 0.19), transparent 30%),
+    linear-gradient(135deg, #102b3b, #123d47);
+  color: #f1f7f7;
+}
+
+.event-poster-fallback::after {
+  position: absolute;
+  right: -38px;
+  bottom: -78px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(241, 247, 247, 0.16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(241, 247, 247, 0.035), 0 0 0 38px rgba(241, 247, 247, 0.025);
+  content: "";
+  pointer-events: none;
+}
+
+.event-poster-brand,
+.event-poster-community,
+.event-poster-label,
+.event-poster-fallback strong {
+  position: relative;
+  z-index: 1;
+  max-width: 82%;
+  overflow-wrap: anywhere;
+}
+
+.event-poster-brand {
+  color: #bad0d4;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.event-poster-fallback strong {
+  color: #f1f7f7;
+  font-size: clamp(17px, 3.8vw, 25px);
+  line-height: 1.2;
+}
+
+.event-poster-community {
+  color: #bad0d4;
+  font-size: 12px;
+}
+
+.event-poster-label {
+  color: #86ddca;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
 }
 
 .community-detail {
@@ -2835,15 +2917,15 @@ html[data-theme="light"] .date-conflict label {
 html[data-theme="light"] body {
   background-color: #f5f0e7;
   background-image:
-    radial-gradient(circle at 18px 24px, rgba(128, 96, 53, 0.22) 0.8px, transparent 1.5px),
-    radial-gradient(circle at 86px 61px, rgba(94, 125, 117, 0.16) 0.8px, transparent 1.6px),
+    radial-gradient(circle at 18px 24px, rgba(112, 77, 37, 0.56) 0.95px, transparent 1.9px),
+    radial-gradient(circle at 86px 61px, rgba(43, 91, 98, 0.42) 0.95px, transparent 2px),
+    radial-gradient(circle at 18px 24px, rgba(170, 123, 58, 0.2) 2px, transparent 8px),
     radial-gradient(ellipse at 82% 4%, rgba(229, 183, 120, 0.18), transparent 34rem),
     radial-gradient(ellipse at 8% 42%, rgba(171, 152, 206, 0.12), transparent 32rem);
   background-attachment: fixed;
-  background-position: 0 0, 56px 86px, 0 0, 0 0;
-  background-repeat: repeat, repeat, no-repeat, no-repeat;
-  background-size: 190px 220px, 260px 280px, auto, auto;
-  animation: beige-star-drift 28s ease-in-out infinite alternate;
+  background-position: 0 0, 56px 86px, 0 0, 0 0, 0 0;
+  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
+  background-size: 190px 220px, 260px 280px, 190px 220px, auto, auto;
 }
 
 html[data-theme="light"] .header-notification-badge {
