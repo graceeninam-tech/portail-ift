@@ -3,6 +3,7 @@ import Link from "next/link";
 import CommunityNetwork, { type NetworkCommunity } from "./community-network";
 import UiIcon from "./ui-icon";
 import SiteHeader from "./site-header";
+import AnimatedStats from "./animated-stats";
 
 const reseau: NetworkCommunity[] = [
   {
@@ -43,12 +44,6 @@ const reseau: NetworkCommunity[] = [
 ];
 
 export default function Accueil() {
-  const repères = [
-    { valeur: String(reseau.length).padStart(2, "0"), libelle: "communautés tech" },
-    { valeur: "01", libelle: "institution hôte" },
-    { valeur: "Lomé", libelle: "un écosystème en mouvement" },
-  ];
-
   const etapes = [
     {
       numero: "01",
@@ -113,14 +108,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="landing-stats" aria-label="L’écosystème en quelques repères">
-        {repères.map(({ valeur, libelle }) => (
-          <div className="landing-stat" key={libelle}>
-            <strong>{valeur}</strong>
-            <span>{libelle}</span>
-          </div>
-        ))}
-      </section>
+      <AnimatedStats communities={reseau.length} institutions={1} />
 
       <section className="landing-proof" aria-label="Les services de l’Espace Communautés">
         <Link href="/communautes" className="landing-proof-item">
