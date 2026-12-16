@@ -1,5 +1,6 @@
 import "./globals.css";
 import Script from "next/script";
+import ScrollReveal from "./scroll-reveal";
 
 export const metadata = {
   title: "Espace Communautés — Institut français du Togo",
@@ -26,6 +27,7 @@ export default function Racine({ children }: { children: React.ReactNode }) {
             document.documentElement.dataset.theme = theme;
           })();`}
         </Script>
+        <ScrollReveal />
         {children}
       </body>
     </html>

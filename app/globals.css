@@ -101,6 +101,15 @@ button {
   cursor: pointer;
 }
 
+button:active:not(:disabled) {
+  scale: 0.985;
+  filter: brightness(0.96);
+}
+
+a:active {
+  scale: 0.99;
+}
+
 .portal-shell,
 .landing-shell {
   width: min(calc(100% - 32px), 1120px);
@@ -758,6 +767,13 @@ button {
   font-size: 13px;
   line-height: 1.65;
   overflow-wrap: anywhere;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.record-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18), inset 0 1px rgba(255, 255, 255, 0.035);
 }
 
 .record-card--image {
@@ -882,6 +898,13 @@ button {
 .metric-card {
   min-width: 0;
   padding: 16px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.035);
 }
 
 .metric-value {
@@ -920,6 +943,15 @@ button {
   color: var(--cyan);
   font-size: 12px;
   text-align: center;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-link:hover,
+.dashboard-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  background: var(--panel-bright);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
 .ai-summary {
@@ -1088,6 +1120,10 @@ button {
   transform: translateY(-2px);
 }
 
+.overview-item:active {
+  transform: translateY(0) scale(0.985);
+}
+
 .landing-secondary:hover,
 .landing-secondary:focus-visible {
   border-color: rgba(196, 211, 232, 0.5);
@@ -1235,6 +1271,10 @@ button {
   transform: translateY(-2px);
   border-color: rgba(240, 191, 122, 0.48);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.ecosystem-card:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .ecosystem-card--interactive {
@@ -1540,6 +1580,46 @@ button {
   }
 }
 
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 520ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.metrics-grid > .scroll-reveal:nth-child(2),
+.record-list > .scroll-reveal:nth-child(2),
+.landing-overview > .scroll-reveal:nth-child(2),
+.ecosystem-grid > .scroll-reveal:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+.metrics-grid > .scroll-reveal:nth-child(3),
+.record-list > .scroll-reveal:nth-child(3),
+.landing-overview > .scroll-reveal:nth-child(3),
+.ecosystem-grid > .scroll-reveal:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+.metrics-grid > .scroll-reveal:nth-child(4),
+.record-list > .scroll-reveal:nth-child(4),
+.landing-overview > .scroll-reveal:nth-child(4),
+.ecosystem-grid > .scroll-reveal:nth-child(4) {
+  transition-delay: 210ms;
+}
+
+.metrics-grid > .scroll-reveal:nth-child(5),
+.record-list > .scroll-reveal:nth-child(5),
+.ecosystem-grid > .scroll-reveal:nth-child(5) {
+  transition-delay: 280ms;
+}
+
 @keyframes landing-float {
   0%, 100% {
     transform: translateY(0);
@@ -1552,8 +1632,7 @@ button {
 .landing-kicker,
 .landing-title,
 .landing-description,
-.landing-actions,
-.overview-item {
+.landing-actions {
   animation: landing-fade-up 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
@@ -1567,18 +1646,6 @@ button {
 
 .landing-actions {
   animation-delay: 220ms;
-}
-
-.overview-item:nth-child(2) {
-  animation-delay: 70ms;
-}
-
-.overview-item:nth-child(3) {
-  animation-delay: 140ms;
-}
-
-.overview-item:nth-child(4) {
-  animation-delay: 210ms;
 }
 
 .login-shell {
@@ -2157,6 +2224,11 @@ html[data-theme="light"] .landing-kicker {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -2165,5 +2237,6 @@ html[data-theme="light"] .landing-kicker {
     transition-duration: 0.01ms !important;
     transform: none !important;
     translate: none !important;
+    scale: none !important;
   }
 }
