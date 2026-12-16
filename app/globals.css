@@ -1061,6 +1061,217 @@ a:active {
   color: #ffc2b8;
 }
 
+.form-note--pending,
+.form-note--success {
+  padding: 10px 12px;
+  border: 1px solid rgba(134, 221, 202, 0.3);
+  border-radius: 10px;
+  background: rgba(57, 134, 120, 0.12);
+  color: #a9e3d6;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.event-field {
+  display: grid !important;
+  gap: 6px !important;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.event-field input,
+.event-field textarea {
+  width: 100%;
+}
+
+.event-time-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.event-preview {
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field-background);
+}
+
+.event-preview img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+}
+
+.date-conflict {
+  padding: 12px;
+  border: 1px solid rgba(255, 207, 115, 0.38);
+  border-radius: 12px;
+  background: rgba(255, 185, 87, 0.1);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.date-conflict strong {
+  color: var(--ink);
+}
+
+.date-conflict p {
+  margin: 5px 0 10px;
+}
+
+.date-conflict label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.date-conflict input[type="checkbox"] {
+  margin: 2px 0 0;
+  accent-color: var(--cyan);
+}
+
+.public-event-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.public-event-intro h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 18px;
+}
+
+.public-event-intro p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.public-event-card {
+  display: grid;
+  gap: 10px;
+}
+
+.event-banner {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.community-detail {
+  display: grid;
+  grid-template-columns: minmax(80px, 120px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.community-detail .community-image {
+  max-width: 120px;
+}
+
+.community-detail .eyebrow {
+  margin: 0 0 6px;
+  color: var(--cyan);
+}
+
+.community-detail h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 21px;
+}
+
+.community-detail p:last-child {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.community-detail-link {
+  justify-content: flex-start;
+  margin-top: 9px;
+}
+
+.approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.approval-actions form {
+  display: flex;
+}
+
+.approval-actions button,
+.approval-reject {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.approval-actions .primary-button {
+  border-color: rgba(245, 208, 164, 0.58);
+  background: linear-gradient(110deg, #efb877, #f3d09f);
+  color: #25170d;
+}
+
+.login-form-section {
+  min-width: 0;
+  margin-top: 21px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.login-form-section h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 13px;
+}
+
+.login-form-section > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html[data-theme="light"] .form-note--pending,
+html[data-theme="light"] .form-note--success {
+  border-color: rgba(39, 97, 58, 0.26);
+  background: rgba(39, 97, 58, 0.07);
+  color: #23613a;
+}
+
+html[data-theme="light"] .date-conflict {
+  border-color: rgba(128, 82, 13, 0.28);
+  background: rgba(128, 82, 13, 0.07);
+  color: #435166;
+}
+
+html[data-theme="light"] .date-conflict strong,
+html[data-theme="light"] .date-conflict label {
+  color: #202b3b;
+}
+
 .landing-shell {
   padding: 18px 0 48px;
 }
@@ -2643,6 +2854,15 @@ html[data-theme="light"] .landing-kicker {
   .record-card--image {
     gap: 10px;
     padding: 10px;
+  }
+
+  .community-detail {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .community-detail .community-image {
+    max-width: 72px;
   }
 
   .landing-shell {

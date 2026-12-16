@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Role } from "@/lib/base";
 import SiteHeader from "./site-header";
 
-export default function Cadre({ role, titre, currentPath, children }: { role: Role; titre: string; currentPath: string; children: React.ReactNode }) {
+export default function Cadre({ role, titre, currentPath, children }: { role?: Role; titre: string; currentPath: string; children: React.ReactNode }) {
   return (
     <main className="portal-shell">
       <SiteHeader role={role} currentPath={currentPath} />

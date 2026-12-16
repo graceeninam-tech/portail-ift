@@ -123,10 +123,10 @@ export default function CommunityNetwork({ communities }: { communities: Network
                 </p>
                 <section className="network-dialog-events" aria-labelledby="network-dialog-events-title">
                   <h3 id="network-dialog-events-title">Événements associés</h3>
-                  <p>Les activités enregistrées sont consultables après connexion, selon les droits de votre compte.</p>
+                  <p>Les communautés et leurs événements publics sont consultables librement.</p>
                 </section>
-                <Link href="/connexion" className="landing-cta">
-                  Se connecter pour consulter les événements <UiIcon name="arrow-up-right" />
+                <Link href="/communautes" className="landing-cta">
+                  Explorer les communautés et événements <UiIcon name="arrow-up-right" />
                 </Link>
               </>
             ) : (

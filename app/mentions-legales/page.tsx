@@ -37,7 +37,7 @@ export default function MentionsLegales() {
 
         <section className="legal-section">
           <h2>Accès et hébergement</h2>
-          <p>Les visiteurs peuvent consulter l’accueil et cette notice. Le compte Admin Institut accède aux fonctions d’administration, conventions et journal. Le compte Responsable communauté est un compte de démonstration partagé, limité à la communauté n° 1; il ne représente pas encore une gestion individuelle multi-communautés.</p>
+          <p>Les visiteurs peuvent consulter les communautés, leurs événements publics et cette notice. L’Admin Institut accède aux fonctions d’administration, conventions et journal, et valide les demandes de compte responsable. Chaque responsable approuvé accède uniquement à sa communauté. Le compte démo partagé reste limité à la communauté n° 1.</p>
           <p>L’application est hébergée sur Vercel et les données sont stockées dans Neon Postgres. Les régions d’hébergement, transferts éventuels et conditions des prestataires sont à vérifier par l’Institut avant le déploiement réel.</p>
           <p>La session de connexion utilise un cookie de huit heures, protégé par les attributs HttpOnly et SameSite; l’attribut Secure est activé en production. La génération optionnelle du bilan transmet uniquement des totaux agrégés à un service d’IA, sans noms ni coordonnées.</p>
         </section>

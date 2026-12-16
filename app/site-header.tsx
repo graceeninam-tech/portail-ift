@@ -15,9 +15,10 @@ export default function SiteHeader({ currentPath, role }: Props) {
 
   if (role) {
     links.push({ href: "/tableau", label: "Tableau de bord" });
-    if (role === "admin") links.push({ href: "/communautes", label: "Communautés" });
+    links.push({ href: "/communautes", label: "Communautés" });
     links.push({ href: "/evenements", label: "Événements" });
     if (role === "admin") links.push({ href: "/conventions", label: "Conventions" });
+    if (role === "admin") links.push({ href: "/responsables", label: "Demandes responsables" });
     if (role === "admin") links.push({ href: "/journal", label: "Journal des actions" });
   } else {
     links.push(
