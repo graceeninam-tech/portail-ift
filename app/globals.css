@@ -27,10 +27,21 @@
   0%, 100% {
     border-color: rgba(255, 246, 236, 0.2);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(1);
   }
   50% {
-    border-color: rgba(240, 191, 122, 0.42);
-    box-shadow: 0 16px 42px rgba(215, 151, 92, 0.15);
+    border-color: rgba(240, 191, 122, 0.72);
+    box-shadow: 0 16px 46px rgba(215, 151, 92, 0.28);
+    transform: scale(1.035);
+  }
+}
+
+@keyframes hero-image-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
   }
 }
 
@@ -1041,9 +1052,10 @@ a:active {
 
 .landing-proof-item:hover,
 .landing-proof-item:focus-visible {
-  transform: translateY(-2px);
+  transform: translateY(-4px) scale(1.01);
   border-color: var(--cyan);
   background: var(--panel-bright);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
 }
 
 .landing-proof-index {
@@ -1106,6 +1118,7 @@ a:active {
   object-fit: cover;
   object-position: 62% center;
   opacity: 0.66;
+  animation: hero-image-drift 22s ease-in-out infinite alternate;
 }
 
 .landing-visual::after {
@@ -1120,7 +1133,7 @@ a:active {
 .landing-copy {
   position: relative;
   z-index: 1;
-  max-width: 700px;
+  width: 100%;
   padding: clamp(26px, 6vw, 64px);
 }
 
@@ -1169,6 +1182,8 @@ a:active {
 }
 
 .landing-actions {
+  width: 100%;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 27px;
@@ -1218,14 +1233,13 @@ a:active {
 }
 
 .landing-host-note {
-  position: absolute;
-  right: 30px;
-  bottom: 28px;
   z-index: 1;
   display: flex;
   max-width: min(320px, calc(100% - 48px));
+  flex: 0 0 auto;
   align-items: center;
   gap: 11px;
+  margin-left: auto;
   padding: 11px 15px 11px 11px;
   border: 1px solid rgba(255, 246, 236, 0.2);
   border-radius: 14px;
@@ -1355,7 +1369,7 @@ a:active {
 }
 
 .how-step:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px) scale(1.01);
   border-color: var(--cyan);
   background: var(--panel-bright);
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
@@ -1636,9 +1650,9 @@ a:active {
 }
 
 .ecosystem-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-5px) scale(1.01);
   border-color: rgba(240, 191, 122, 0.48);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.22);
 }
 
 .ecosystem-card:active {
@@ -1679,7 +1693,7 @@ a:active {
 }
 
 .ecosystem-card:hover .ecosystem-image {
-  transform: scale(1.02);
+  transform: scale(1.05);
 }
 
 .ecosystem-copy {
@@ -1972,6 +1986,7 @@ a:active {
 .metrics-grid > .scroll-reveal:nth-child(2),
 .record-list > .scroll-reveal:nth-child(2),
 .landing-stats > .scroll-reveal:nth-child(2),
+.landing-proof > .scroll-reveal:nth-child(2),
 .how-steps > .scroll-reveal:nth-child(2),
 .ecosystem-grid > .scroll-reveal:nth-child(2) {
   transition-delay: 70ms;
@@ -1980,6 +1995,7 @@ a:active {
 .metrics-grid > .scroll-reveal:nth-child(3),
 .record-list > .scroll-reveal:nth-child(3),
 .landing-stats > .scroll-reveal:nth-child(3),
+.landing-proof > .scroll-reveal:nth-child(3),
 .how-steps > .scroll-reveal:nth-child(3),
 .ecosystem-grid > .scroll-reveal:nth-child(3) {
   transition-delay: 140ms;
@@ -1987,6 +2003,7 @@ a:active {
 
 .metrics-grid > .scroll-reveal:nth-child(4),
 .record-list > .scroll-reveal:nth-child(4),
+.landing-proof > .scroll-reveal:nth-child(4),
 .ecosystem-grid > .scroll-reveal:nth-child(4) {
   transition-delay: 210ms;
 }

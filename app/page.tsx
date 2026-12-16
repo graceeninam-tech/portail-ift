@@ -77,33 +77,6 @@ export default function Accueil() {
     <main className="landing-shell">
       <SiteHeader currentPath="/" />
 
-      <section className="landing-proof" aria-label="Les services de l’Espace Communautés">
-        <Link href="/communautes" className="landing-proof-item">
-          <span className="landing-proof-index">01</span>
-          <span className="landing-proof-copy">
-            <strong>Communautés actives</strong>
-            <small>Découvrez les groupes tech de Lomé</small>
-          </span>
-          <UiIcon name="arrow-up-right" />
-        </Link>
-        <Link href="/evenements" className="landing-proof-item">
-          <span className="landing-proof-index">02</span>
-          <span className="landing-proof-copy">
-            <strong>Historique des événements</strong>
-            <small>Retrouvez les rencontres et activités</small>
-          </span>
-          <UiIcon name="arrow-up-right" />
-        </Link>
-        <Link href="/conventions" className="landing-proof-item">
-          <span className="landing-proof-index">03</span>
-          <span className="landing-proof-copy">
-            <strong>Suivi des conventions</strong>
-            <small>Consultez engagements et échéances</small>
-          </span>
-          <UiIcon name="arrow-up-right" />
-        </Link>
-      </section>
-
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="landing-visual">
           <Image
@@ -129,15 +102,42 @@ export default function Accueil() {
             <Link href="/evenements" className="landing-secondary">
               Voir les événements <UiIcon name="arrow-up-right" />
             </Link>
+            <aside className="landing-host-note" aria-label="Institution hôte : Institut français du Togo">
+              <Image src="/ift.webp" alt="" width={42} height={42} className="landing-host-image" />
+              <span>
+                <small>Institution hôte</small>
+                <strong>Institut français du Togo</strong>
+              </span>
+            </aside>
           </div>
-          <aside className="landing-host-note" aria-label="Institution hôte : Institut français du Togo">
-            <Image src="/ift.webp" alt="" width={42} height={42} className="landing-host-image" />
-            <span>
-              <small>Institution hôte</small>
-              <strong>Institut français du Togo</strong>
-            </span>
-          </aside>
         </div>
+      </section>
+
+      <section className="landing-proof" aria-label="Les services de l’Espace Communautés">
+        <Link href="/communautes" className="landing-proof-item">
+          <span className="landing-proof-index">01</span>
+          <span className="landing-proof-copy">
+            <strong>Communautés actives</strong>
+            <small>Découvrez les groupes tech de Lomé</small>
+          </span>
+          <UiIcon name="arrow-up-right" />
+        </Link>
+        <Link href="/evenements" className="landing-proof-item">
+          <span className="landing-proof-index">02</span>
+          <span className="landing-proof-copy">
+            <strong>Historique des événements</strong>
+            <small>Retrouvez les rencontres et activités</small>
+          </span>
+          <UiIcon name="arrow-up-right" />
+        </Link>
+        <Link href="/conventions" className="landing-proof-item">
+          <span className="landing-proof-index">03</span>
+          <span className="landing-proof-copy">
+            <strong>Suivi des conventions</strong>
+            <small>Consultez engagements et échéances</small>
+          </span>
+          <UiIcon name="arrow-up-right" />
+        </Link>
       </section>
 
       <section className="landing-stats" aria-label="L’écosystème en quelques repères">
