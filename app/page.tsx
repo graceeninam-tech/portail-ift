@@ -6,16 +6,16 @@ import SiteHeader from "./site-header";
 
 const reseau: NetworkCommunity[] = [
   {
-    nom: "DevFest Lomé",
-    categorie: "DÉVELOPPEURS GOOGLE (GDG)",
-    description: "Des développeurs se retrouvent pour partager leurs expériences et explorer les technologies Google.",
+    nom: "GDG (Google Developer Group)",
+    categorie: "COMMUNAUTÉ DE DÉVELOPPEURS GOOGLE",
+    description: "La communauté Google Developer Group de Lomé partage ses expériences et explore les technologies Google. DevFest Lomé en est l’événement phare.",
     image: "/gdg.jpg",
     style: "ecosystem-art",
   },
   {
-    nom: "Notion Togo Meetup",
-    categorie: "PRODUCTIVITÉ & OUTILS COLLABORATIFS",
-    description: "Un espace d’échange autour de Notion, de l’organisation du travail et du partage de méthodes.",
+    nom: "Notion Togo",
+    categorie: "NUMÉRIQUE, ORGANISATION & PRODUCTIVITÉ",
+    description: "Une communauté autour des usages numériques, de l’organisation et de la productivité. Notion Togo Meetup est l’une de ses rencontres.",
     image: "/notion.jpg",
     style: "ecosystem-art ecosystem-art--light",
   },
@@ -27,14 +27,14 @@ const reseau: NetworkCommunity[] = [
     style: "ecosystem-art",
   },
   {
-    nom: "PyCon Togo 2026",
+    nom: "Python Togo",
     categorie: "COMMUNAUTÉ PYTHON",
-    description: "Des rencontres et ateliers pour apprendre, pratiquer et partager autour de Python.",
+    description: "Une communauté pour apprendre, pratiquer et partager autour du langage Python. PyCon Togo 2026 est l’un de ses événements.",
     image: "/pycon.jpg",
     style: "ecosystem-art ecosystem-art--light",
   },
   {
-    nom: "TDev",
+    nom: "TDEV",
     categorie: "COMMUNAUTÉ DE DÉVELOPPEURS",
     description: "Un espace pour échanger sur le développement logiciel, les pratiques et les projets locaux.",
     image: "/tdev.jpg",
