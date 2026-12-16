@@ -9,11 +9,15 @@ const revealSelector = [
   ".page-content > .ai-summary",
   ".metrics-grid > .metric-card",
   ".record-list > .record-card",
-  ".landing-overview",
-  ".overview-item",
+  ".landing-stats",
+  ".landing-stat",
+  ".how-it-works",
+  ".how-step",
   ".ecosystem-section",
   ".ecosystem-grid > .ecosystem-card",
   ".host-card",
+  ".landing-cta-panel",
+  ".landing-footer",
   ".legal-card > .legal-section",
 ].join(", ");
 

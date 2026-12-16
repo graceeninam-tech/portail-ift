@@ -43,11 +43,41 @@ const reseau: NetworkCommunity[] = [
 ];
 
 export default function Accueil() {
+  const repères = [
+    { valeur: String(reseau.length).padStart(2, "0"), libelle: "communautés tech" },
+    { valeur: "01", libelle: "institution hôte" },
+    { valeur: "Lomé", libelle: "un écosystème en mouvement" },
+  ];
+
+  const etapes = [
+    {
+      numero: "01",
+      titre: "Découvrez les communautés",
+      description: "Explorez les groupes qui font vivre les métiers et les idées du numérique à Lomé.",
+      href: "/communautes",
+      action: "Explorer le réseau",
+    },
+    {
+      numero: "02",
+      titre: "Participez aux rencontres",
+      description: "Suivez les événements, les ateliers et les moments de partage de l’écosystème.",
+      href: "/evenements",
+      action: "Voir les événements",
+    },
+    {
+      numero: "03",
+      titre: "Faites grandir les idées",
+      description: "Un espace commun pour connecter les initiatives et construire la suite ensemble.",
+      href: "/connexion",
+      action: "Accéder à l’espace",
+    },
+  ];
+
   return (
     <main className="landing-shell">
       <SiteHeader currentPath="/" />
 
-      <section className="landing-hero">
+      <section className="landing-hero" aria-labelledby="landing-title">
         <div className="landing-visual">
           <Image
             src="/ift.webp"
@@ -60,55 +90,116 @@ export default function Accueil() {
           />
         </div>
         <div className="landing-copy">
-          <span className="landing-kicker">Institut français du Togo · Lomé</span>
-          <h1 className="landing-title">Les idées<br />se <span>rencontrent.</span></h1>
+          <span className="landing-kicker">Communautés tech · Lomé, Togo</span>
+          <h1 className="landing-title" id="landing-title">Les idées<br />se <span>rencontrent.</span></h1>
           <p className="landing-description">
-            Le lieu où les communautés tech de Lomé se retrouvent, partagent et construisent ensemble.
+            Découvrez celles et ceux qui font avancer le numérique à Lomé. Un réseau vivant, porté par la rencontre et le partage.
           </p>
           <div className="landing-actions">
-            <Link href="/communautes" className="landing-cta">Explorer les communautés <UiIcon name="arrow-up-right" /></Link>
-            <Link href="/evenements" className="landing-secondary">Voir les événements <UiIcon name="arrow-up-right" /></Link>
+            <Link href="/communautes" className="landing-cta">
+              Explorer les communautés <UiIcon name="arrow-up-right" />
+            </Link>
+            <Link href="/evenements" className="landing-secondary">
+              Voir les événements <UiIcon name="arrow-up-right" />
+            </Link>
           </div>
-        </div>
-        <div className="landing-floating-note" aria-hidden="true">
-          <span>LOMÉ / TG</span>
-          <strong>Un écosystème<br />qui avance ensemble</strong>
+          <aside className="landing-host-note" aria-label="Institution hôte">
+            <Image src="/ift.webp" alt="" width={42} height={42} className="landing-host-image" />
+            <span>
+              <small>Institution hôte</small>
+              <strong>Institut français du Togo</strong>
+            </span>
+          </aside>
         </div>
       </section>
 
-      <section className="landing-overview" aria-label="Actions principales">
-        <Link href="/communautes" className="overview-item">
-          <span className="overview-index">01 / EXPLORER</span>
-          <div><strong>Explorer les communautés</strong><span>Découvrez les communautés tech de Lomé.</span></div>
-        </Link>
-        <Link href="/evenements" className="overview-item">
-          <span className="overview-index">02 / CONSULTER</span>
-          <div><strong>Consulter l’historique des événements</strong><span>Retrouvez les activités et leurs comptes rendus.</span></div>
-        </Link>
-        <Link href="/conventions" className="overview-item">
-          <span className="overview-index">03 / SUIVRE</span>
-          <div><strong>Accéder au suivi des conventions</strong><span>Consultez les conventions et leurs échéances.</span></div>
-        </Link>
-        <Link href="/connexion" className="overview-item">
-          <span className="overview-index">04 / GÉRER</span>
-          <div><strong>Se connecter à l’espace de gestion</strong><span>Accédez au tableau de bord selon votre rôle.</span></div>
-        </Link>
+      <section className="landing-stats" aria-label="L’écosystème en quelques repères">
+        {repères.map(({ valeur, libelle }) => (
+          <div className="landing-stat" key={libelle}>
+            <strong>{valeur}</strong>
+            <span>{libelle}</span>
+          </div>
+        ))}
       </section>
 
-      <section className="ecosystem-section" id="reseau">
+      <section className="how-it-works" aria-labelledby="how-it-works-title">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Un écosystème vivant</p>
-            <h2>Les visages du réseau</h2>
+            <p className="eyebrow">Un réseau fait pour avancer</p>
+            <h2 id="how-it-works-title">Comment ça marche&nbsp;?</h2>
+          </div>
+          <span>DE LA RENCONTRE À L’ACTION</span>
+        </div>
+        <ol className="how-steps">
+          {etapes.map(({ numero, titre, description, href, action }) => (
+            <li className="how-step" key={numero}>
+              <span className="how-step-number">{numero}</span>
+              <h3>{titre}</h3>
+              <p>{description}</p>
+              <Link href={href} className="how-step-link">
+                {action} <UiIcon name="arrow-up-right" />
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="ecosystem-section" id="reseau" aria-labelledby="ecosystem-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">L’écosystème tech de Lomé</p>
+            <h2 id="ecosystem-title">Des communautés qui font bouger les lignes</h2>
           </div>
           <span>LOMÉ / TG</span>
         </div>
         <CommunityNetwork communities={reseau} />
       </section>
 
+      <section className="landing-cta-panel" aria-labelledby="landing-cta-title">
+        <span className="landing-cta-orbit landing-cta-orbit--one" aria-hidden="true" />
+        <span className="landing-cta-orbit landing-cta-orbit--two" aria-hidden="true" />
+        <div>
+          <p className="eyebrow">La prochaine rencontre commence ici</p>
+          <h2 id="landing-cta-title">Une idée, une communauté, un nouvel élan.</h2>
+          <p>Rejoignez le mouvement et prenez part aux prochaines initiatives tech de Lomé.</p>
+        </div>
+        <div className="landing-cta-actions">
+          <Link href="/communautes" className="landing-cta">
+            Découvrir le réseau <UiIcon name="arrow-up-right" />
+          </Link>
+          <Link href="/evenements" className="landing-cta-secondary">
+            Explorer les événements
+          </Link>
+        </div>
+      </section>
+
       <footer className="landing-footer">
-        <span>ESPACE COMMUNAUTAIRE · INSTITUT FRANÇAIS DU TOGO</span>
-        <Link href="/mentions-legales">Mentions légales et données</Link>
+        <div className="landing-footer-brand">
+          <Link href="/" className="landing-footer-logo">
+            <Image src="/ift.webp" alt="" width={42} height={42} />
+            <span>
+              <strong>Espace Communautés</strong>
+              <small>Institut français du Togo · Lomé</small>
+            </span>
+          </Link>
+          <p>Le point de rencontre des communautés tech de Lomé.</p>
+        </div>
+        <nav className="landing-footer-column" aria-label="Explorer">
+          <strong>Explorer</strong>
+          <Link href="/communautes">Communautés</Link>
+          <Link href="/evenements">Événements</Link>
+          <Link href="/conventions">Conventions</Link>
+        </nav>
+        <div className="landing-footer-column landing-footer-host">
+          <span className="landing-footer-label">Institution hôte</span>
+          <strong>Institut français du Togo</strong>
+          <p>Un lieu d’accueil et de partage pour les initiatives de l’écosystème numérique.</p>
+        </div>
+        <div className="landing-footer-bottom">
+          <span>© Espace Communautés · Lomé, Togo</span>
+          <Link href="/mentions-legales">Mentions légales et données</Link>
+          <Link href="/connexion">Accès à l’espace</Link>
+        </div>
       </footer>
     </main>
   );
