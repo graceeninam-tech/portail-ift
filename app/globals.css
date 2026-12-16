@@ -73,12 +73,10 @@
 
 @keyframes star-drift {
   from {
-    background-position: 0 0, 56px 86px, 0 0, 0 0, 0 0;
-    background-size: 190px 220px, 260px 280px, 190px 220px, auto, auto;
+    background-position: 0 0, 64px 82px, 0 0, 0 0;
   }
   to {
-    background-position: 18px 24px, 34px 110px, 18px 24px, 0 0, 0 0;
-    background-size: 198px 228px, 252px 272px, 198px 228px, auto, auto;
+    background-position: 4px 6px, 61px 85px, 0 0, 0 0;
   }
 }
 
@@ -128,16 +126,15 @@ body {
   overflow-x: clip;
   background-color: #100e13;
   background-image:
-    radial-gradient(circle at 18px 24px, rgba(255, 220, 170, 0.88) 1.1px, transparent 2.1px),
-    radial-gradient(circle at 86px 61px, rgba(191, 176, 255, 0.74) 1.1px, transparent 2.2px),
-    radial-gradient(circle at 18px 24px, rgba(255, 196, 129, 0.24) 2.2px, transparent 9px),
+    radial-gradient(circle at 18px 24px, rgba(255, 220, 170, 0.34) 0.65px, transparent 1.2px),
+    radial-gradient(circle at 86px 61px, rgba(191, 176, 255, 0.24) 0.65px, transparent 1.2px),
     radial-gradient(ellipse at 82% 4%, rgba(166, 112, 74, 0.2), transparent 34rem),
     radial-gradient(ellipse at 8% 42%, rgba(112, 77, 124, 0.2), transparent 32rem);
   background-attachment: fixed;
-  background-position: 0 0, 56px 86px, 0 0, 0 0, 0 0;
-  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
-  background-size: 190px 220px, 260px 280px, 190px 220px, auto, auto;
-  animation: star-drift 28s ease-in-out infinite alternate;
+  background-position: 0 0, 64px 82px, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-size: 220px 260px, 310px 330px, auto, auto;
+  animation: star-drift 55s ease-in-out infinite alternate;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -2917,15 +2914,14 @@ html[data-theme="light"] .date-conflict label {
 html[data-theme="light"] body {
   background-color: #f5f0e7;
   background-image:
-    radial-gradient(circle at 18px 24px, rgba(112, 77, 37, 0.62) 1.15px, transparent 2.1px),
-    radial-gradient(circle at 86px 61px, rgba(43, 91, 98, 0.48) 1.15px, transparent 2.2px),
-    radial-gradient(circle at 18px 24px, rgba(170, 123, 58, 0.24) 2.2px, transparent 9px),
+    radial-gradient(circle at 18px 24px, rgba(112, 77, 37, 0.24) 0.65px, transparent 1.2px),
+    radial-gradient(circle at 86px 61px, rgba(43, 91, 98, 0.18) 0.65px, transparent 1.2px),
     radial-gradient(ellipse at 82% 4%, rgba(229, 183, 120, 0.18), transparent 34rem),
     radial-gradient(ellipse at 8% 42%, rgba(171, 152, 206, 0.12), transparent 32rem);
   background-attachment: fixed;
-  background-position: 0 0, 56px 86px, 0 0, 0 0, 0 0;
-  background-repeat: repeat, repeat, repeat, no-repeat, no-repeat;
-  background-size: 190px 220px, 260px 280px, 190px 220px, auto, auto;
+  background-position: 0 0, 64px 82px, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-size: 220px 260px, 310px 330px, auto, auto;
 }
 
 html[data-theme="light"] .header-notification-badge {
