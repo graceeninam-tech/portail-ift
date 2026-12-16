@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Cadre from "../../cadre";
 import CommunityImage from "../../community-image";
+import PortalLoading from "../../portal-loading";
 import UiIcon from "../../ui-icon";
 import { db, lireBase, utilisateurOptionnel } from "@/lib/base";
 import { communautesInitiales } from "@/lib/communautes-initiales";
@@ -43,7 +44,7 @@ function urlAffiche(value: unknown): string | null {
 
 export default function DetailCommunaute({ params }: Props) {
   return (
-    <Suspense fallback={<p className="p-4">Chargement de la communauté…</p>}>
+    <Suspense fallback={<PortalLoading titre="Communauté" currentPath="/communautes" />}>
       <ContenuCommunaute params={params} />
     </Suspense>
   );
@@ -56,9 +57,21 @@ async function ContenuCommunaute({ params }: Props) {
   if (!Number.isSafeInteger(communauteId)) notFound();
 
   const role = await utilisateurOptionnel();
-  const lectureCommunaute = await lireBase(() =>
-    db()`select id, nom, domaine from communautes where id = ${communauteId} limit 1`,
-  );
+  const [lectureCommunaute, lectureEvenements] = await Promise.all([
+    lireBase(() =>
+      db()`select id, nom, domaine from communautes where id = ${communauteId} limit 1`,
+    ),
+    lireBase(() =>
+      db()`select id, titre, participants,
+          to_char(date_evenement, 'DD/MM/YYYY') as jour,
+          to_char(heure_debut, 'HH24:MI') as debut,
+          to_char(heure_fin, 'HH24:MI') as fin,
+          participants_max, theme, banniere_url
+        from evenements
+        where communaute_id = ${communauteId}
+        order by date_evenement desc, heure_debut desc`,
+    ),
+  ]);
   const communauteBase =
     lectureCommunaute.ok && lectureCommunaute.donnees.length
       ? lectureCommunaute.donnees[0]
@@ -87,17 +100,6 @@ async function ContenuCommunaute({ params }: Props) {
   let erreurEvenements: "schema" | "indisponible" | "initiale" | null = null;
 
   if (communauteBase) {
-    const lectureEvenements = await lireBase(() =>
-      db()`select id, titre, participants,
-          to_char(date_evenement, 'DD/MM/YYYY') as jour,
-          to_char(heure_debut, 'HH24:MI') as debut,
-          to_char(heure_fin, 'HH24:MI') as fin,
-          participants_max, theme, banniere_url
-        from evenements
-        where communaute_id = ${communauteId}
-        order by date_evenement desc, heure_debut desc`,
-    );
-
     if (lectureEvenements.ok) {
       evenements = lectureEvenements.donnees.map((event) => ({
         id: nombre(event.id),

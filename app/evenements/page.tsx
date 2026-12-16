@@ -4,6 +4,7 @@ import Link from "next/link";
 import Cadre from "../cadre";
 import CommunityImage from "../community-image";
 import UiIcon from "../ui-icon";
+import PortalLoading from "../portal-loading";
 import EventForm from "./event-form";
 import { db, lireBase, sessionUtilisateur } from "@/lib/base";
 import { communautesInitiales } from "@/lib/communautes-initiales";
@@ -62,7 +63,7 @@ function normaliserEvenement(event: Record<string, unknown>): Evenement {
 
 export default function Evenements() {
   return (
-    <Suspense fallback={<p className="p-4">Chargement des événements…</p>}>
+    <Suspense fallback={<PortalLoading titre="Événements" currentPath="/evenements" />}>
       <ContenuEvenements />
     </Suspense>
   );
@@ -70,10 +71,13 @@ export default function Evenements() {
 
 async function ContenuEvenements() {
   const session = await sessionUtilisateur();
+  const [lectureCommunautes, lectureDates] = await Promise.all([
+    lireBase(() => db()`select id, nom from communautes order by id`),
+    lireBase(() =>
+      db()`select distinct to_char(date_evenement, 'YYYY-MM-DD') as jour from evenements`,
+    ),
+  ]);
   const role = session?.role;
-  const lectureCommunautes = await lireBase(() =>
-    db()`select id, nom from communautes order by id`,
-  );
   const communautesReelles: Communaute[] = lectureCommunautes.ok
     ? lectureCommunautes.donnees
         .map((communaute) => ({
@@ -91,9 +95,6 @@ async function ContenuEvenements() {
     ...communautesInitialesManquantes.map(({ id, nom }) => ({ id, nom })),
   ].sort((a, b) => a.id - b.id);
 
-  const lectureDates = await lireBase(() =>
-    db()`select distinct to_char(date_evenement, 'YYYY-MM-DD') as jour from evenements`,
-  );
   const datesOccupees = lectureDates.ok
     ? lectureDates.donnees
         .map((resultat) => texte(resultat.jour, ""))
