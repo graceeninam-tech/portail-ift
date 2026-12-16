@@ -128,9 +128,9 @@ body {
   overflow-x: clip;
   background-color: #100e13;
   background-image:
-    radial-gradient(circle at 18px 24px, rgba(255, 220, 170, 0.82) 0.9px, transparent 1.9px),
-    radial-gradient(circle at 86px 61px, rgba(191, 176, 255, 0.68) 0.9px, transparent 2px),
-    radial-gradient(circle at 18px 24px, rgba(255, 196, 129, 0.2) 2px, transparent 8px),
+    radial-gradient(circle at 18px 24px, rgba(255, 220, 170, 0.88) 1.1px, transparent 2.1px),
+    radial-gradient(circle at 86px 61px, rgba(191, 176, 255, 0.74) 1.1px, transparent 2.2px),
+    radial-gradient(circle at 18px 24px, rgba(255, 196, 129, 0.24) 2.2px, transparent 9px),
     radial-gradient(ellipse at 82% 4%, rgba(166, 112, 74, 0.2), transparent 34rem),
     radial-gradient(ellipse at 8% 42%, rgba(112, 77, 124, 0.2), transparent 32rem);
   background-attachment: fixed;
@@ -2917,9 +2917,9 @@ html[data-theme="light"] .date-conflict label {
 html[data-theme="light"] body {
   background-color: #f5f0e7;
   background-image:
-    radial-gradient(circle at 18px 24px, rgba(112, 77, 37, 0.56) 0.95px, transparent 1.9px),
-    radial-gradient(circle at 86px 61px, rgba(43, 91, 98, 0.42) 0.95px, transparent 2px),
-    radial-gradient(circle at 18px 24px, rgba(170, 123, 58, 0.2) 2px, transparent 8px),
+    radial-gradient(circle at 18px 24px, rgba(112, 77, 37, 0.62) 1.15px, transparent 2.1px),
+    radial-gradient(circle at 86px 61px, rgba(43, 91, 98, 0.48) 1.15px, transparent 2.2px),
+    radial-gradient(circle at 18px 24px, rgba(170, 123, 58, 0.24) 2.2px, transparent 9px),
     radial-gradient(ellipse at 82% 4%, rgba(229, 183, 120, 0.18), transparent 34rem),
     radial-gradient(ellipse at 8% 42%, rgba(171, 152, 206, 0.12), transparent 32rem);
   background-attachment: fixed;
