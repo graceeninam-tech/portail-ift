@@ -38,9 +38,11 @@ async function Connexion({ searchParams }: Props) {
         {erreur && <p className="login-error">Mot de passe incorrect. Réessayez.</p>}
         {responsable === "en-attente" && <p className="form-note form-note--pending" role="status">Votre demande est bien reçue. L’Admin Institut doit l’approuver avant votre première connexion.</p>}
         {responsable === "non-approuve" && <p className="login-error" role="alert">Ce compte n’est pas approuvé. Contactez l’Admin Institut si vous pensez qu’il s’agit d’une erreur.</p>}
+        {responsable === "indisponible" && <p className="login-error" role="alert">La connexion responsable est momentanément indisponible. L’administrateur doit vérifier la migration Neon et réessayer.</p>}
         {inscription === "envoyee" && <p className="form-note form-note--pending" role="status">Demande envoyée. Vous pourrez vous connecter après validation par l’Admin Institut.</p>}
         {inscription === "existe" && <p className="login-error" role="alert">Un compte utilise déjà cette adresse e-mail.</p>}
         {inscription === "invalide" && <p className="login-error" role="alert">Vérifiez les informations : mot de passe de 12 caractères minimum, confirmation identique et communauté valide.</p>}
+        {inscription === "indisponible" && <p className="login-error" role="alert">L’inscription est momentanément indisponible. L’administrateur doit vérifier la migration Neon et réessayer.</p>}
         <section className="login-form-section">
           <h2>Admin Institut ou compte démo</h2>
           <form action={connecter}>

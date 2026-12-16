@@ -12,6 +12,40 @@ export type Session = {
   accountId: number | null;
 };
 
+export type ErreurLectureBase = "schema" | "indisponible";
+
+export type ResultatLectureBase<T> =
+  | { ok: true; donnees: T }
+  | { ok: false; erreur: ErreurLectureBase };
+
+function codeErreurBase(erreur: unknown) {
+  if (
+    typeof erreur === "object" &&
+    erreur !== null &&
+    "code" in erreur &&
+    typeof erreur.code === "string"
+  ) {
+    return erreur.code;
+  }
+  return "inconnu";
+}
+
+export async function lireBase<T>(
+  requete: () => Promise<T>,
+): Promise<ResultatLectureBase<T>> {
+  try {
+    return { ok: true, donnees: await requete() };
+  } catch (erreur) {
+    const code = codeErreurBase(erreur);
+    const categorie =
+      code === "42P01" || code === "42703" || code === "3F000"
+        ? "schema"
+        : "indisponible";
+    console.error("Échec de lecture Neon", { code, categorie });
+    return { ok: false, erreur: categorie };
+  }
+}
+
 function estRole(role: string): role is Role {
   return role === "admin" || role === "responsable";
 }
@@ -77,9 +111,9 @@ export async function sessionUtilisateur(): Promise<Session | null> {
     return null;
   }
 
-  const comptes = await db()`select id from comptes_responsables
-    where id = ${accountId} and communaute_id = ${communityId} and statut = 'approuve' limit 1`;
-  if (!comptes.length) return null;
+  const resultat = await lireBase(() => db()`select id from comptes_responsables
+    where id = ${accountId} and communaute_id = ${communityId} and statut = 'approuve' limit 1`);
+  if (!resultat.ok || !resultat.donnees.length) return null;
 
   return { role, communityId, accountId };
 }

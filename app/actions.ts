@@ -11,6 +11,7 @@ import {
   signerSessionResponsable,
   sessionUtilisateur,
   journaliser,
+  lireBase,
 } from "@/lib/base";
 
 const scrypt = promisify(scryptCallback);
@@ -82,17 +83,23 @@ export async function inscrireResponsable(formData: FormData) {
     redirect("/connexion?inscription=invalide");
   }
 
-  const communaute = await db()`select id from communautes where id = ${communauteId} limit 1`;
-  if (!communaute.length) redirect("/connexion?inscription=invalide");
+  const lectureCommunaute = await lireBase(() =>
+    db()`select id from communautes where id = ${communauteId} limit 1`,
+  );
+  if (!lectureCommunaute.ok) redirect("/connexion?inscription=indisponible");
+  if (!lectureCommunaute.donnees.length) redirect("/connexion?inscription=invalide");
 
   const sel = randomBytes(16).toString("hex");
   const empreinte = (await scrypt(motDePasse, sel, 64)) as Buffer;
   const hash = `${sel}:${empreinte.toString("hex")}`;
-  const resultats = await db()`insert into comptes_responsables
-    (nom, email, mot_de_passe_hash, communaute_id, statut)
-    values (${nom}, ${email}, ${hash}, ${communauteId}, 'en_attente')
-    on conflict (email) do nothing returning id`;
-  if (!resultats.length) redirect("/connexion?inscription=existe");
+  const insertion = await lireBase(() =>
+    db()`insert into comptes_responsables
+      (nom, email, mot_de_passe_hash, communaute_id, statut)
+      values (${nom}, ${email}, ${hash}, ${communauteId}, 'en_attente')
+      on conflict (email) do nothing returning id`,
+  );
+  if (!insertion.ok) redirect("/connexion?inscription=indisponible");
+  if (!insertion.donnees.length) redirect("/connexion?inscription=existe");
   await noter("Demande de compte responsable");
   redirect("/connexion?inscription=envoyee");
 }
@@ -100,9 +107,12 @@ export async function inscrireResponsable(formData: FormData) {
 export async function connecterResponsable(formData: FormData) {
   const email = valeur(formData, "email").toLowerCase().slice(0, 254);
   const motDePasse = chaine(formData, "motDePasse");
-  const comptes = await db()`select id, communaute_id, statut, mot_de_passe_hash
-    from comptes_responsables where email = ${email} limit 1`;
-  const compte = comptes[0];
+  const lectureCompte = await lireBase(() =>
+    db()`select id, communaute_id, statut, mot_de_passe_hash
+      from comptes_responsables where email = ${email} limit 1`,
+  );
+  if (!lectureCompte.ok) redirect("/connexion?responsable=indisponible");
+  const compte = lectureCompte.donnees[0];
   if (
     !compte ||
     !(await motDePasseValide(motDePasse, String(compte.mot_de_passe_hash)))
@@ -130,17 +140,20 @@ export async function traiterDemandeResponsable(formData: FormData) {
     redirect("/responsables?erreur=invalide");
   }
 
-  const comptes = await db()`update comptes_responsables
-    set statut = ${decision}, traite_le = now()
-    where id = ${id} and statut = 'en_attente' returning id`;
-  if (!comptes.length) redirect("/responsables?erreur=deja-traite");
+  const miseAJour = await lireBase(() =>
+    db()`update comptes_responsables
+      set statut = ${decision}, traite_le = now()
+      where id = ${id} and statut = 'en_attente' returning id`,
+  );
+  if (!miseAJour.ok) redirect("/responsables?erreur=indisponible");
+  if (!miseAJour.donnees.length) redirect("/responsables?erreur=deja-traite");
   await noter(decision === "approuve" ? "Compte responsable approuvé" : "Demande responsable refusée");
   revalidatePath("/responsables");
   redirect("/responsables");
 }
 
 export type EtatCreationEvenement = {
-  erreur?: "invalide" | "conflit-date" | "atelier-notion-existe";
+  erreur?: "invalide" | "conflit-date" | "atelier-notion-existe" | "migration-requise" | "indisponible";
   succes?: boolean;
 };
 
@@ -217,11 +230,16 @@ export async function ajouterEvenement(
     where date_evenement = ${date}::date limit 1`;
   if (conflits.length && !confirmerConflit) return { erreur: "conflit-date" };
 
-  await db()`insert into evenements
-    (communaute_id, titre, date_evenement, participants, compte_rendu,
-     heure_debut, heure_fin, participants_max, theme, banniere_url)
-    values (${communauteId}, ${titre}, ${date}::date, ${participants}, ${compteRendu},
-     ${heureDebut}::time, ${heureFin}::time, ${participantsMaximum}, ${theme}, ${banniere || null})`;
+  const insertion = await lireBase(() =>
+    db()`insert into evenements
+      (communaute_id, titre, date_evenement, participants, compte_rendu,
+       heure_debut, heure_fin, participants_max, theme, banniere_url)
+      values (${communauteId}, ${titre}, ${date}::date, ${participants}, ${compteRendu},
+       ${heureDebut}::time, ${heureFin}::time, ${participantsMaximum}, ${theme}, ${banniere || null})`,
+  );
+  if (!insertion.ok) {
+    return { erreur: insertion.erreur === "schema" ? "migration-requise" : "indisponible" };
+  }
   await noter(`Ajout événement : ${titre}`);
   revalidatePath("/evenements");
   revalidatePath("/communautes");

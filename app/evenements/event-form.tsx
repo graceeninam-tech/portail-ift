@@ -52,6 +52,8 @@ export default function EventForm({
       {role === "admin" && <label className="event-field">Notes internes (facultatif)<textarea name="compteRendu" placeholder="Informations de suivi, sans données personnelles" maxLength={2000} /></label>}
       {state.erreur === "invalide" && <p className="form-note form-note--error" role="alert">Vérifiez les champs : la date, les heures, le thème, le maximum ou l’URL de l’affiche sont invalides.</p>}
       {state.erreur === "atelier-notion-existe" && <p className="form-note form-note--error" role="alert">Un événement Atelier Notion est déjà enregistré. La fiche existante a été conservée.</p>}
+      {state.erreur === "migration-requise" && <p className="form-note form-note--error" role="alert">Le schéma Neon doit être mis à jour avant d’enregistrer cet événement. L’administrateur peut appliquer la migration fournie.</p>}
+      {state.erreur === "indisponible" && <p className="form-note form-note--error" role="alert">Neon n’a pas pu enregistrer l’événement. Vérifiez la connexion puis réessayez.</p>}
       {avertissement && (
         <div className="date-conflict" role="alert">
           <strong>Un événement est déjà prévu à cette date.</strong>
