@@ -3,6 +3,7 @@ import Link from "next/link";
 import CommunityNetwork, { type NetworkCommunity } from "./community-network";
 import UiIcon from "./ui-icon";
 import ThemeToggle from "./theme-toggle";
+import MainNavigation from "./main-navigation";
 
 const reseau: NetworkCommunity[] = [
   {
@@ -58,6 +59,7 @@ export default function Accueil() {
           <Link href="/connexion" className="landing-top-link">Accéder à l’espace <UiIcon name="arrow-up-right" /></Link>
         </div>
       </header>
+      <MainNavigation currentPath="/" />
 
       <section className="landing-hero">
         <div className="landing-visual">
@@ -85,18 +87,22 @@ export default function Accueil() {
         </div>
       </section>
 
-      <section className="landing-overview" aria-label="Fonctionnalités de l’espace">
+      <section className="landing-overview" aria-label="Actions principales">
         <Link href="/communautes" className="overview-item">
-          <span className="overview-index">01 / SE RETROUVER</span>
-          <div><strong>Communautés</strong><span>Des personnes qui partagent</span></div>
+          <span className="overview-index">01 / EXPLORER</span>
+          <div><strong>Explorer les communautés</strong><span>Découvrez les communautés tech de Lomé.</span></div>
         </Link>
         <Link href="/evenements" className="overview-item">
-          <span className="overview-index">02 / PARTAGER</span>
-          <div><strong>Événements</strong><span>Des idées qui prennent vie</span></div>
+          <span className="overview-index">02 / CONSULTER</span>
+          <div><strong>Consulter l’historique des événements</strong><span>Retrouvez les activités et leurs comptes rendus.</span></div>
         </Link>
         <Link href="/conventions" className="overview-item">
-          <span className="overview-index">03 / CONSTRUIRE</span>
-          <div><strong>Conventions</strong><span>Des projets qui durent</span></div>
+          <span className="overview-index">03 / SUIVRE</span>
+          <div><strong>Accéder au suivi des conventions</strong><span>Consultez les conventions et leurs échéances.</span></div>
+        </Link>
+        <Link href="/connexion" className="overview-item">
+          <span className="overview-index">04 / GÉRER</span>
+          <div><strong>Se connecter à l’espace de gestion</strong><span>Accédez au tableau de bord selon votre rôle.</span></div>
         </Link>
       </section>
 

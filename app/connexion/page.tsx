@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connecter } from "../actions";
 import UiIcon from "../ui-icon";
 import ThemeToggle from "../theme-toggle";
+import MainNavigation from "../main-navigation";
 
 type Props = { searchParams: Promise<{ erreur?: string }> };
 
@@ -19,6 +20,7 @@ async function Connexion({ searchParams }: Props) {
   const { erreur } = await searchParams;
   return (
     <main className="login-shell">
+      <MainNavigation currentPath="/connexion" />
       <section className="login-card">
         <div className="login-card-top">
           <Image src="/ift.webp" alt="" width={92} height={92} className="brand-mark" />

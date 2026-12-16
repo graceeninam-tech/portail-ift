@@ -37,7 +37,7 @@ async function ContenuTableau({ searchParams }: Props) {
   const resume = bilan && role === "admin" ? await bilanIA(`${s.c} communautés, ${s.e} événements, ${s.p} participations`) : "";
   const cartes = [["Communautés", s.c], ["Événements", s.e], ["Participations", s.p]];
   return (
-    <Cadre role={role} titre="Tableau de bord">
+    <Cadre role={role} titre="Tableau de bord" currentPath="/tableau">
       <div className="page-content page-content--wide">
         <section className="glass-panel">
           <h2>Vue d’ensemble <span className="info-badge">Ensemble, ça compte</span></h2>

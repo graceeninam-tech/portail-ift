@@ -114,7 +114,6 @@ button {
 .portal-header,
 .portal-brand,
 .portal-account,
-.portal-nav,
 .page-heading,
 .page-heading-meta,
 .landing-topbar,
@@ -246,19 +245,26 @@ button {
   color: var(--cyan);
 }
 
-.portal-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
+.main-navigation {
+  margin-bottom: 20px;
   padding: 8px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--panel);
 }
 
-.portal-nav-link {
+.main-navigation-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-navigation-link {
   display: flex;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   padding: 8px 10px;
@@ -266,16 +272,23 @@ button {
   border-radius: 10px;
   color: var(--text-secondary);
   font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
   text-align: center;
   transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.portal-nav-link:hover,
-.portal-nav-link:focus-visible {
+.main-navigation-link:hover,
+.main-navigation-link:focus-visible,
+.main-navigation-link[aria-current="page"] {
   border-color: rgba(240, 191, 122, 0.24);
   background: rgba(240, 191, 122, 0.08);
   color: var(--cyan);
-  outline: none;
+}
+
+.main-navigation-link:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 
 .page-heading {
@@ -868,8 +881,9 @@ button {
 .overview-item {
   display: flex;
   min-height: 100%;
-  align-items: center;
-  gap: 13px;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 9px;
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 15px;
@@ -1233,14 +1247,21 @@ button {
 }
 
 .login-shell {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
   min-height: 100vh;
-  place-items: center;
   padding: 20px 16px;
+}
+
+.login-shell .main-navigation {
+  width: min(100%, 1120px);
 }
 
 .login-card {
   width: min(100%, 410px);
+  margin: auto 0;
   padding: clamp(18px, 5vw, 31px);
   border: 1px solid var(--line);
   border-radius: 21px;
@@ -1419,11 +1440,11 @@ html[data-theme="light"] body {
   background: var(--page-background);
 }
 
-html[data-theme="light"] .portal-nav {
+html[data-theme="light"] .main-navigation {
   background: rgba(255, 255, 255, 0.78);
 }
 
-html[data-theme="light"] .portal-nav-link,
+html[data-theme="light"] .main-navigation-link,
 html[data-theme="light"] .logout-button,
 html[data-theme="light"] .page-heading-meta,
 html[data-theme="light"] .record-meta,
@@ -1593,14 +1614,13 @@ html[data-theme="light"] .landing-kicker {
     padding-bottom: 22px;
   }
 
-  .portal-nav {
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 10px;
+  .main-navigation {
     padding: 10px;
   }
 
-  .portal-nav-link {
-    padding-inline: 10px;
+  .main-navigation-list {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
   }
 
   .page-heading {
@@ -1639,15 +1659,12 @@ html[data-theme="light"] .landing-kicker {
   }
 
   .landing-overview {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin: 14px 0 42px;
   }
 
   .overview-item {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 9px;
     padding: 18px;
   }
 
@@ -1692,6 +1709,7 @@ html[data-theme="light"] .landing-kicker {
   }
 
   .landing-overview {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-bottom: 52px;
   }
 

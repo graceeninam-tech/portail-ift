@@ -18,7 +18,7 @@ async function ContenuConventions() {
   const liste = await db()`select v.id, v.objet, c.nom, to_char(v.date_echeance, 'DD/MM/YYYY') as fin, (v.date_echeance - current_date) as reste
     from conventions v join communautes c on c.id = v.communaute_id order by v.date_echeance`;
   return (
-    <Cadre role={role} titre="Conventions">
+    <Cadre role={role} titre="Conventions" currentPath="/conventions">
       <div className="page-content">
         <section className="page-form">
           <h2>Nouvelle convention</h2>

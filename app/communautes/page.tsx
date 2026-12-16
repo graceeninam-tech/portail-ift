@@ -17,7 +17,7 @@ async function ContenuCommunautes() {
   const role = await utilisateur(true);
   const liste = await db()`select * from communautes order by id`;
   return (
-    <Cadre role={role} titre="Communautés">
+    <Cadre role={role} titre="Communautés" currentPath="/communautes">
       <div className="page-content">
         <section className="page-form">
           <h2>Nouvelle communauté</h2>

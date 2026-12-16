@@ -24,7 +24,7 @@ async function ContenuEvenements({ searchParams }: Props) {
     from evenements e join communautes c on c.id = e.communaute_id
     where ${seul} = 0 or c.id = ${seul} order by e.date_evenement desc`;
   return (
-    <Cadre role={role} titre="Événements">
+    <Cadre role={role} titre="Événements" currentPath="/evenements">
       <div className="page-content">
         <section className="page-form">
           <h2>Enregistrer une activité</h2>

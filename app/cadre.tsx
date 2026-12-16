@@ -3,10 +3,9 @@ import Link from "next/link";
 import { deconnecter } from "./actions";
 import type { Role } from "@/lib/base";
 import ThemeToggle from "./theme-toggle";
+import MainNavigation from "./main-navigation";
 
-export default function Cadre({ role, titre, children }: { role: Role; titre: string; children: React.ReactNode }) {
-  const liens = [["/tableau", "Tableau de bord"], ["/evenements", "Événements"]];
-  if (role === "admin") liens.push(["/communautes", "Communautés"], ["/conventions", "Conventions"], ["/journal", "Journal"]);
+export default function Cadre({ role, titre, currentPath, children }: { role: Role; titre: string; currentPath: string; children: React.ReactNode }) {
   return (
     <main className="portal-shell">
       <header className="portal-header">
@@ -27,9 +26,7 @@ export default function Cadre({ role, titre, children }: { role: Role; titre: st
           </div>
         </div>
       </header>
-      <nav className="portal-nav" aria-label="Navigation principale">
-        {liens.map(([href, nom]) => <Link key={href} href={href} className="portal-nav-link">{nom}</Link>)}
-      </nav>
+      <MainNavigation role={role} currentPath={currentPath} />
       <section className="page-heading">
         <div>
           <p className="eyebrow">Espace Communautés de l&apos;Institut français du Togo</p>

@@ -14,7 +14,7 @@ async function ContenuJournal() {
   const role = await utilisateur(true);
   const liste = await db()`select id, utilisateur, action, to_char(date_action, 'DD/MM/YYYY HH24:MI') as quand from journal order by id desc limit 100`;
   return (
-    <Cadre role={role} titre="Journal des actions">
+    <Cadre role={role} titre="Journal des actions" currentPath="/journal">
       <div className="page-content page-content--wide">
         <section className="glass-panel">
         <h2>Activité récente <span className="info-badge">100 dernières actions max.</span></h2>
