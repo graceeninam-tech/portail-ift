@@ -69,10 +69,21 @@ async function ContenuResponsables({ searchParams }: Props) {
       fin: typeof item.fin === "string" ? item.fin : "",
     }))
     : [];
+  const totalDemandes = demandes.length + demandesCommunautes.length;
+  const compteurDisponible = lecture.ok && lectureCommunautes.ok;
 
   return (
     <Cadre role={role} titre="Demandes responsables" currentPath="/responsables">
       <div className="page-content page-content--wide">
+      {compteurDisponible && (
+        <div className="admin-pending-summary" role="status">
+          <span className="admin-pending-count">{totalDemandes}</span>
+          <div>
+            <strong>{totalDemandes === 1 ? "Demande à traiter" : "Demandes à traiter"}</strong>
+            <p>Inscriptions responsables, nouvelles communautés et événements proposés.</p>
+          </div>
+        </div>
+      )}
         <section className="glass-panel">
           <h2>Inscriptions responsables <span className="info-badge">{demandes.length} demandes</span></h2>
           {!lecture.ok && (

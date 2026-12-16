@@ -71,6 +71,15 @@
   }
 }
 
+@keyframes beige-star-drift {
+  from {
+    background-position: 0 0, 56px 86px, 0 0, 0 0;
+  }
+  to {
+    background-position: 18px 24px, 34px 110px, 0 0, 0 0;
+  }
+}
+
 [data-theme="light"] {
   color-scheme: light;
   --ink: #1b2432;
@@ -85,7 +94,7 @@
   --page-background:
     radial-gradient(ellipse at 82% 4%, rgba(229, 183, 120, 0.18), transparent 34rem),
     radial-gradient(ellipse at 8% 42%, rgba(171, 152, 206, 0.12), transparent 32rem),
-    #f5f6f8;
+    #f5f0e7;
   --surface-gradient: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(247, 249, 252, 0.96));
   --surface-solid: #ffffff;
   --field-background: #ffffff;
@@ -384,6 +393,7 @@ a:active {
 }
 
 .site-menu-toggle {
+  position: relative;
   display: inline-flex;
   width: 44px;
   min-width: 44px;
@@ -400,6 +410,24 @@ a:active {
   cursor: pointer;
   list-style: none;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.site-menu-notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  min-width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0 4px;
+  border: 1px solid var(--surface-solid);
+  border-radius: 999px;
+  background: #c3483a;
+  color: #fff8f4;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .site-menu-label {
@@ -532,6 +560,24 @@ a:active {
   transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
+.header-notification-badge {
+  display: inline-flex;
+  min-width: 21px;
+  height: 21px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid rgba(255, 139, 120, 0.5);
+  border-radius: 999px;
+  background: rgba(195, 72, 58, 0.2);
+  color: #ffb2a1;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .site-menu-links a:hover,
 .site-menu-links a[aria-current="page"] {
   border-color: var(--line);
@@ -572,6 +618,45 @@ a:active {
 
 .site-menu-cta:hover svg {
   transform: translate(2px, -2px);
+}
+
+.install-app {
+  margin-top: 10px;
+}
+
+.install-app-button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--proof-border);
+  border-radius: 11px;
+  background: var(--proof-surface);
+  color: var(--proof-ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.install-app-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.install-app-button:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+
+.install-app-help {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .site-menu-account {
@@ -813,6 +898,43 @@ a:active {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.admin-pending-summary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 139, 120, 0.28);
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(195, 72, 58, 0.1), var(--surface-solid));
+  color: var(--text-secondary);
+}
+
+.admin-pending-count {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(195, 72, 58, 0.2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.admin-pending-summary strong {
+  color: var(--text-strong);
+  font-size: 13px;
+}
+
+.admin-pending-summary p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .record-card {
@@ -2711,7 +2833,28 @@ html[data-theme="light"] .date-conflict label {
 }
 
 html[data-theme="light"] body {
-  background: var(--page-background);
+  background-color: #f5f0e7;
+  background-image:
+    radial-gradient(circle at 18px 24px, rgba(128, 96, 53, 0.22) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 86px 61px, rgba(94, 125, 117, 0.16) 0.8px, transparent 1.6px),
+    radial-gradient(ellipse at 82% 4%, rgba(229, 183, 120, 0.18), transparent 34rem),
+    radial-gradient(ellipse at 8% 42%, rgba(171, 152, 206, 0.12), transparent 32rem);
+  background-attachment: fixed;
+  background-position: 0 0, 56px 86px, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-size: 190px 220px, 260px 280px, auto, auto;
+  animation: beige-star-drift 28s ease-in-out infinite alternate;
+}
+
+html[data-theme="light"] .header-notification-badge {
+  border-color: rgba(143, 47, 37, 0.28);
+  background: rgba(195, 72, 58, 0.11);
+  color: #8f2f25;
+}
+
+html[data-theme="light"] .admin-pending-summary {
+  border-color: rgba(143, 47, 37, 0.2);
+  background: linear-gradient(120deg, rgba(195, 72, 58, 0.07), #fffdf9);
 }
 
 html[data-theme="light"] .logout-button,

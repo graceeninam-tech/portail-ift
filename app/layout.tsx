@@ -5,6 +5,9 @@ import ScrollReveal from "./scroll-reveal";
 export const metadata = {
   title: "Espace Communautés — Institut français du Togo",
   description: "L’espace des communautés tech de Lomé, animé par l'Institut français du Togo.",
+  icons: {
+    apple: "/ift-app-icon-192.png",
+  },
 };
 
 export default function Racine({ children }: { children: React.ReactNode }) {
