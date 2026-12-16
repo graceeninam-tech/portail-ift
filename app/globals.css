@@ -1942,7 +1942,7 @@ html[data-theme="light"] .date-conflict label {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 18px 0 72px;
-  overflow: visible;
+  overflow: clip;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--panel);
@@ -3439,6 +3439,29 @@ html[data-theme="light"] .landing-kicker {
 
   .network-dialog-image {
     height: 150px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background-attachment: scroll;
+    animation: none;
+  }
+
+  .landing-visual-image,
+  .landing-host-note,
+  .landing-stats::after,
+  .landing-stat--city strong {
+    animation: none;
+  }
+
+  .landing-host-note {
+    backdrop-filter: none;
+  }
+
+  .scroll-reveal {
+    transition-duration: 200ms;
+    transition-delay: 0ms !important;
   }
 }
 
