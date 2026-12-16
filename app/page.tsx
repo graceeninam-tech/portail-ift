@@ -3,7 +3,6 @@ import Link from "next/link";
 import CommunityNetwork, { type NetworkCommunity } from "./community-network";
 import UiIcon from "./ui-icon";
 import ThemeToggle from "./theme-toggle";
-import MainNavigation from "./main-navigation";
 
 const reseau: NetworkCommunity[] = [
   {
@@ -54,12 +53,20 @@ export default function Accueil() {
             <span>Institut français du Togo</span>
           </span>
         </Link>
+        <nav className="landing-navigation" aria-label="Navigation principale">
+          <ul className="landing-navigation-list">
+            <li><Link href="/" className="landing-nav-link" aria-current="page">Accueil</Link></li>
+            <li><Link href="/communautes" className="landing-nav-link">Communautés</Link></li>
+            <li><Link href="/evenements" className="landing-nav-link">Événements</Link></li>
+            <li><Link href="/conventions" className="landing-nav-link">Conventions</Link></li>
+            <li><Link href="/connexion" className="landing-nav-link">Espace de gestion</Link></li>
+            <li><Link href="/mentions-legales" className="landing-nav-link">Mentions légales</Link></li>
+          </ul>
+        </nav>
         <div className="landing-top-actions">
           <ThemeToggle />
-          <Link href="/connexion" className="landing-top-link">Accéder à l’espace <UiIcon name="arrow-up-right" /></Link>
         </div>
       </header>
-      <MainNavigation currentPath="/" />
 
       <section className="landing-hero">
         <div className="landing-visual">
@@ -74,16 +81,19 @@ export default function Accueil() {
           />
         </div>
         <div className="landing-copy">
-          <span className="landing-kicker">Lomé · Des idées en mouvement</span>
+          <span className="landing-kicker">Institut français du Togo · Lomé</span>
           <h1 className="landing-title">Les idées<br />se <span>rencontrent.</span></h1>
           <p className="landing-description">
-            Des personnes curieuses, des idées généreuses et des projets qui font grandir
-            la tech à Lomé. L’Espace Communautés aide les communautés à se retrouver et à avancer.
+            Le lieu où les communautés tech de Lomé se retrouvent, partagent et construisent ensemble.
           </p>
           <div className="landing-actions">
-            <Link href="/connexion" className="landing-cta">Entrer dans l’espace <UiIcon name="arrow-up-right" /></Link>
-            <a href="#reseau" className="landing-secondary">Explorer le réseau</a>
+            <Link href="/communautes" className="landing-cta">Explorer les communautés <UiIcon name="arrow-up-right" /></Link>
+            <Link href="/evenements" className="landing-secondary">Voir les événements <UiIcon name="arrow-up-right" /></Link>
           </div>
+        </div>
+        <div className="landing-floating-note" aria-hidden="true">
+          <span>LOMÉ / TG</span>
+          <strong>Un écosystème<br />qui avance ensemble</strong>
         </div>
       </section>
 
