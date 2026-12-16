@@ -3,11 +3,11 @@ import Link from "next/link";
 import {
   connecter,
   connecterResponsable,
-  inscrireResponsable,
 } from "../actions";
 import UiIcon from "../ui-icon";
 import SiteHeader from "../site-header";
 import { db } from "@/lib/base";
+import ResponsableSignupForm from "./responsable-signup-form";
 
 type Props = {
   searchParams: Promise<{
@@ -27,7 +27,11 @@ export default function Page({ searchParams }: Props) {
 
 async function Connexion({ searchParams }: Props) {
   const { erreur, inscription, responsable } = await searchParams;
-  const communautes = await db()`select id, nom from communautes order by nom`;
+  const lignesCommunautes = await db()`select id, nom from communautes order by nom`;
+  const communautes = lignesCommunautes.map((communaute) => ({
+    id: Number(communaute.id),
+    nom: typeof communaute.nom === "string" ? communaute.nom : "",
+  })).filter((communaute) => Number.isSafeInteger(communaute.id) && communaute.id > 0);
   return (
     <main className="login-shell">
       <SiteHeader currentPath="/connexion" />
@@ -40,8 +44,9 @@ async function Connexion({ searchParams }: Props) {
         {responsable === "non-approuve" && <p className="login-error" role="alert">Ce compte n’est pas approuvé. Contactez l’Admin Institut si vous pensez qu’il s’agit d’une erreur.</p>}
         {responsable === "indisponible" && <p className="login-error" role="alert">La connexion responsable est momentanément indisponible. L’administrateur doit vérifier la migration Neon et réessayer.</p>}
         {inscription === "envoyee" && <p className="form-note form-note--pending" role="status">Demande envoyée. Vous pourrez vous connecter après validation par l’Admin Institut.</p>}
+        {inscription === "communaute-envoyee" && <p className="form-note form-note--pending" role="status">Votre demande de nouvelle communauté et de compte responsable est envoyée. L’Admin Institut la validera avant votre première connexion.</p>}
         {inscription === "existe" && <p className="login-error" role="alert">Un compte utilise déjà cette adresse e-mail.</p>}
-        {inscription === "invalide" && <p className="login-error" role="alert">Vérifiez les informations : mot de passe de 12 caractères minimum, confirmation identique et communauté valide.</p>}
+        {inscription === "invalide" && <p className="login-error" role="alert">Vérifiez les informations : mot de passe de 12 caractères minimum, confirmation identique et nom de communauté si vous avez choisi « Autre communauté ».</p>}
         {inscription === "indisponible" && <p className="login-error" role="alert">L’inscription est momentanément indisponible. L’administrateur doit vérifier la migration Neon et réessayer.</p>}
         <section className="login-form-section">
           <h2>Admin Institut ou compte démo</h2>
@@ -64,18 +69,8 @@ async function Connexion({ searchParams }: Props) {
         </section>
         <section className="login-form-section">
           <h2>Créer un compte responsable</h2>
-          <p>Votre compte sera lié à une seule communauté et activé après validation par l’Admin Institut.</p>
-          <form action={inscrireResponsable}>
-            <input name="nom" placeholder="Nom complet" autoComplete="name" required maxLength={100} />
-            <input name="email" type="email" placeholder="Adresse e-mail" autoComplete="email" required maxLength={254} />
-            <select name="communauteId" aria-label="Votre communauté" required>
-              <option value="">Choisir une communauté</option>
-              {communautes.map((communaute) => <option key={communaute.id} value={communaute.id}>{communaute.nom}</option>)}
-            </select>
-            <input name="motDePasse" type="password" placeholder="Mot de passe (12 caractères minimum)" autoComplete="new-password" minLength={12} required />
-            <input name="confirmation" type="password" placeholder="Confirmer le mot de passe" autoComplete="new-password" minLength={12} required />
-            <button disabled={communautes.length === 0}>Envoyer ma demande <UiIcon name="arrow-up-right" /></button>
-          </form>
+          <p>Votre compte sera activé après validation par l’Admin Institut. Si votre communauté n’est pas dans la liste, vous pouvez demander son inscription.</p>
+          <ResponsableSignupForm communautes={communautes} />
         </section>
         <div className="login-links">
           <Link href="/" className="login-back"><UiIcon name="arrow-left" /> Retour à l’accueil</Link>

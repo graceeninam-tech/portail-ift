@@ -21,6 +21,7 @@ type EvenementPublic = {
   participants_max: number | null;
   theme: string;
   banniere_url: string | null;
+  a_la_une: boolean;
 };
 
 function texte(value: unknown, fallback: string) {
@@ -66,7 +67,7 @@ async function ContenuCommunaute({ params }: Props) {
           to_char(date_evenement, 'DD/MM/YYYY') as jour,
           to_char(heure_debut, 'HH24:MI') as debut,
           to_char(heure_fin, 'HH24:MI') as fin,
-          participants_max, theme, banniere_url
+          participants_max, theme, banniere_url, a_la_une
         from evenements
         where communaute_id = ${communauteId}
         order by date_evenement desc, heure_debut desc`,
@@ -111,6 +112,7 @@ async function ContenuCommunaute({ params }: Props) {
         participants_max: event.participants_max == null ? null : nombre(event.participants_max),
         theme: texte(event.theme, ""),
         banniere_url: urlAffiche(event.banniere_url),
+        a_la_une: event.a_la_une === true,
       }));
     } else if (lectureEvenements.erreur === "schema") {
       const lectureHistorique = await lireBase(() =>
@@ -131,6 +133,7 @@ async function ContenuCommunaute({ params }: Props) {
           participants_max: null,
           theme: "",
           banniere_url: null,
+          a_la_une: false,
         }));
         erreurEvenements = "schema";
       } else {
@@ -178,17 +181,14 @@ async function ContenuCommunaute({ params }: Props) {
             <ul className="record-list">
               {evenements.map((event) => (
                 <li className="record-card public-event-card" key={`${event.id}-${event.titre}`}>
+                  {event.a_la_une && <span className="featured-badge">À la une</span>}
                   {event.banniere_url && (
-                    <Image
-                      className="event-banner"
-                      src={event.banniere_url}
-                      alt={`Affiche : ${event.titre}`}
-                      width={960}
-                      height={540}
-                      unoptimized
-                    />
+                    <a className="event-poster-link" href={event.banniere_url} target="_blank" rel="noreferrer">
+                      <Image className="event-banner" src={event.banniere_url} alt={`Affiche : ${event.titre}`} width={960} height={540} unoptimized />
+                      <span>Ouvrir l’affiche <UiIcon name="arrow-up-right" /></span>
+                    </a>
                   )}
-                  <strong>{event.titre}</strong>
+                  <strong><Link href={`/evenements/${event.id}`}>{event.titre}</Link></strong>
                   <div className="record-meta">
                     {event.jour}
                     {event.debut && ` · ${event.debut}${event.fin ? `–${event.fin}` : ""}`}
@@ -196,6 +196,9 @@ async function ContenuCommunaute({ params }: Props) {
                     {event.participants > 0 && ` · ${event.participants} participants`}
                   </div>
                   {event.theme && <p>{event.theme}</p>}
+                  <Link className="dashboard-link" href={`/evenements/${event.id}`}>
+                    Détails du rendez-vous <UiIcon name="arrow-up-right" />
+                  </Link>
                 </li>
               ))}
             </ul>

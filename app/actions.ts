@@ -70,28 +70,58 @@ export async function inscrireResponsable(formData: FormData) {
   const email = valeur(formData, "email").toLowerCase().slice(0, 254);
   const motDePasse = chaine(formData, "motDePasse");
   const confirmation = chaine(formData, "confirmation");
-  const communauteId = Number(valeur(formData, "communauteId"));
+  const choixCommunaute = valeur(formData, "communauteId");
+  const nouvelleCommunaute = choixCommunaute === "autre";
+  const nomCommunaute = valeur(formData, "nomCommunaute").slice(0, 120);
+  const communauteId = Number(choixCommunaute);
 
   if (
     nom.length < 2 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     motDePasse.length < 12 ||
     motDePasse !== confirmation ||
-    !Number.isSafeInteger(communauteId) ||
-    communauteId <= 0
+    (nouvelleCommunaute && nomCommunaute.length < 2) ||
+    (!nouvelleCommunaute &&
+      (!Number.isSafeInteger(communauteId) || communauteId <= 0))
   ) {
     redirect("/connexion?inscription=invalide");
   }
 
-  const lectureCommunaute = await lireBase(() =>
-    db()`select id from communautes where id = ${communauteId} limit 1`,
-  );
-  if (!lectureCommunaute.ok) redirect("/connexion?inscription=indisponible");
-  if (!lectureCommunaute.donnees.length) redirect("/connexion?inscription=invalide");
+  if (!nouvelleCommunaute) {
+    const lectureCommunaute = await lireBase(() =>
+      db()`select id from communautes where id = ${communauteId} limit 1`,
+    );
+    if (!lectureCommunaute.ok) redirect("/connexion?inscription=indisponible");
+    if (!lectureCommunaute.donnees.length) redirect("/connexion?inscription=invalide");
+  } else {
+    const doublon = await lireBase(() =>
+      db()`select id from comptes_responsables where lower(email) = ${email}
+        union all
+        select id from demandes_communautes
+        where type = 'responsable' and statut = 'en_attente'
+          and lower(email_demandeur) = ${email}
+        limit 1`,
+    );
+    if (!doublon.ok) redirect("/connexion?inscription=indisponible");
+    if (doublon.donnees.length) redirect("/connexion?inscription=existe");
+  }
 
   const sel = randomBytes(16).toString("hex");
   const empreinte = (await scrypt(motDePasse, sel, 64)) as Buffer;
   const hash = `${sel}:${empreinte.toString("hex")}`;
+  if (nouvelleCommunaute) {
+    const demande = await lireBase(() =>
+      db()`insert into demandes_communautes
+        (type, nom_communaute, nom_demandeur, email_demandeur, mot_de_passe_hash)
+        values ('responsable', ${nomCommunaute}, ${nom}, ${email}, ${hash})
+        on conflict do nothing returning id`,
+    );
+    if (!demande.ok) redirect("/connexion?inscription=indisponible");
+    if (!demande.donnees.length) redirect("/connexion?inscription=existe");
+    await noter("Demande de nouvelle communauté par un responsable");
+    redirect("/connexion?inscription=communaute-envoyee");
+  }
+
   const insertion = await lireBase(() =>
     db()`insert into comptes_responsables
       (nom, email, mot_de_passe_hash, communaute_id, statut)
@@ -152,9 +182,123 @@ export async function traiterDemandeResponsable(formData: FormData) {
   redirect("/responsables");
 }
 
+export async function traiterDemandeCommunaute(formData: FormData) {
+  const session = await sessionUtilisateur();
+  if (!session || session.role !== "admin") redirect("/tableau");
+
+  const id = Number(valeur(formData, "demandeId"));
+  const decision = valeur(formData, "decision");
+  if (!Number.isSafeInteger(id) || id <= 0 || !["approuve", "refuse"].includes(decision)) {
+    redirect("/responsables?demande=invalide");
+  }
+
+  if (decision === "refuse") {
+    const refus = await lireBase(() =>
+      db()`update demandes_communautes
+        set statut = 'refuse', traite_le = now()
+        where id = ${id} and statut = 'en_attente'
+        returning id`,
+    );
+    if (!refus.ok) redirect("/responsables?demande=indisponible");
+    if (!refus.donnees.length) redirect("/responsables?demande=traitee");
+    await noter("Demande de communauté refusée");
+    revalidatePath("/responsables");
+    redirect("/responsables?demande=refusee");
+  }
+
+  const lectureDemande = await lireBase(() =>
+    db()`select type, email_demandeur, titre_evenement
+      from demandes_communautes
+      where id = ${id} and statut = 'en_attente'
+      limit 1`,
+  );
+  if (!lectureDemande.ok) redirect("/responsables?demande=indisponible");
+  const demande = lectureDemande.donnees[0];
+  if (!demande) redirect("/responsables?demande=traitee");
+
+  if (demande.type === "responsable") {
+    const compteExistant = await lireBase(() =>
+      db()`select id from comptes_responsables
+        where lower(email) = ${String(demande.email_demandeur).toLowerCase()}
+        limit 1`,
+    );
+    if (!compteExistant.ok) redirect("/responsables?demande=indisponible");
+    if (compteExistant.donnees.length) redirect("/responsables?demande=email-existe");
+  }
+
+  if (
+    demande.type === "evenement" &&
+    String(demande.titre_evenement).toLocaleLowerCase("fr") === "atelier notion"
+  ) {
+    const doublon = await lireBase(() =>
+      db()`select id from evenements
+        where lower(btrim(titre)) = lower(btrim(${String(demande.titre_evenement)}))
+        limit 1`,
+    );
+    if (!doublon.ok) redirect("/responsables?demande=indisponible");
+    if (doublon.donnees.length) redirect("/responsables?demande=atelier-notion-existe");
+  }
+
+  const approbation = await lireBase(() =>
+    db()`with demande as materialized (
+        select id, type, nom_communaute, nom_demandeur, email_demandeur,
+          mot_de_passe_hash, titre_evenement, date_evenement, heure_debut,
+          heure_fin, participants_max, theme, banniere_url, a_la_une
+        from demandes_communautes
+        where id = ${id} and statut = 'en_attente'
+        for update
+      ),
+      nouvelle_communaute as (
+        insert into communautes (nom, domaine)
+        select nom_communaute, 'Communauté tech' from demande
+        returning id
+      ),
+      nouveau_compte as (
+        insert into comptes_responsables
+          (nom, email, mot_de_passe_hash, communaute_id, statut, traite_le)
+        select d.nom_demandeur, d.email_demandeur, d.mot_de_passe_hash,
+          c.id, 'approuve', now()
+        from demande d cross join nouvelle_communaute c
+        where d.type = 'responsable'
+        returning id
+      ),
+      nouvel_evenement as (
+        insert into evenements
+          (communaute_id, titre, date_evenement, participants, compte_rendu,
+           heure_debut, heure_fin, participants_max, theme, banniere_url, a_la_une)
+        select c.id, d.titre_evenement, d.date_evenement, 0, null,
+          d.heure_debut, d.heure_fin, d.participants_max, d.theme,
+          d.banniere_url, d.a_la_une
+        from demande d cross join nouvelle_communaute c
+        where d.type = 'evenement'
+        returning id
+      ),
+      decision as (
+        update demandes_communautes
+        set statut = 'approuve', traite_le = now()
+        where id in (select id from demande) and statut = 'en_attente'
+        returning id
+      )
+      select id from decision`,
+  );
+  if (!approbation.ok) redirect("/responsables?demande=indisponible");
+  if (!approbation.donnees.length) redirect("/responsables?demande=traitee");
+
+  await noter(
+    demande.type === "responsable"
+      ? "Nouvelle communauté et compte responsable approuvés"
+      : "Nouvelle communauté et événement approuvés",
+  );
+  revalidatePath("/responsables");
+  revalidatePath("/communautes");
+  revalidatePath("/evenements");
+  redirect("/responsables?demande=approuvee");
+}
+
 export type EtatCreationEvenement = {
   erreur?: "invalide" | "conflit-date" | "atelier-notion-existe" | "migration-requise" | "indisponible";
   succes?: boolean;
+  demandeEnAttente?: boolean;
 };
 
 export async function ajouterEvenement(
@@ -164,10 +308,12 @@ export async function ajouterEvenement(
   const session = await sessionUtilisateur();
   if (!session) redirect("/connexion");
 
-  const communauteId =
-    session.role === "admin"
-      ? Number(valeur(formData, "communauteId"))
-      : session.communityId;
+  const choixCommunaute = valeur(formData, "communauteId");
+  const demandeNouvelleCommunaute = choixCommunaute === "autre";
+  const nomCommunaute = valeur(formData, "nomCommunaute").slice(0, 120);
+  const communauteId = session.role === "admin"
+    ? Number(choixCommunaute)
+    : session.communityId;
   const titre = valeur(formData, "titre").slice(0, 180);
   const date = valeur(formData, "date");
   const heureDebut = valeur(formData, "heureDebut");
@@ -194,9 +340,11 @@ export async function ajouterEvenement(
   })();
 
   if (
-    communauteId === null ||
-    !Number.isSafeInteger(communauteId) ||
-    communauteId <= 0 ||
+    (!demandeNouvelleCommunaute &&
+      (communauteId === null ||
+        !Number.isSafeInteger(communauteId) ||
+        communauteId <= 0)) ||
+    (demandeNouvelleCommunaute && nomCommunaute.length < 2) ||
     titre.length < 2 ||
     !dateValide ||
     !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(heureDebut) ||
@@ -214,8 +362,10 @@ export async function ajouterEvenement(
     return { erreur: "invalide" };
   }
 
-  const [communaute] = await db()`select id from communautes where id = ${communauteId} limit 1`;
-  if (!communaute) return { erreur: "invalide" };
+  if (!demandeNouvelleCommunaute) {
+    const [communaute] = await db()`select id from communautes where id = ${communauteId} limit 1`;
+    if (!communaute) return { erreur: "invalide" };
+  }
 
   if (titre.toLocaleLowerCase("fr") === "atelier notion") {
     const doublon = await db()`select id from evenements
@@ -230,20 +380,37 @@ export async function ajouterEvenement(
     where date_evenement = ${date}::date limit 1`;
   if (conflits.length && !confirmerConflit) return { erreur: "conflit-date" };
 
+  const aLaUne = valeur(formData, "aLaUne") === "on";
   const insertion = await lireBase(() =>
-    db()`insert into evenements
-      (communaute_id, titre, date_evenement, participants, compte_rendu,
-       heure_debut, heure_fin, participants_max, theme, banniere_url)
-      values (${communauteId}, ${titre}, ${date}::date, ${participants}, ${compteRendu},
-       ${heureDebut}::time, ${heureFin}::time, ${participantsMaximum}, ${theme}, ${banniere || null})`,
+    demandeNouvelleCommunaute
+      ? db()`insert into demandes_communautes
+          (type, nom_communaute, nom_demandeur, titre_evenement, date_evenement,
+           heure_debut, heure_fin, participants_max, theme, banniere_url, a_la_une)
+          values ('evenement', ${nomCommunaute}, 'Proposition via espace responsable',
+            ${titre}, ${date}::date, ${heureDebut}::time, ${heureFin}::time,
+            ${participantsMaximum}, ${theme}, ${banniere || null}, ${aLaUne})
+          returning id`
+      : db()`insert into evenements
+          (communaute_id, titre, date_evenement, participants, compte_rendu,
+           heure_debut, heure_fin, participants_max, theme, banniere_url, a_la_une)
+          values (${communauteId}, ${titre}, ${date}::date, ${participants}, ${compteRendu},
+           ${heureDebut}::time, ${heureFin}::time, ${participantsMaximum}, ${theme},
+           ${banniere || null}, ${aLaUne})`,
   );
   if (!insertion.ok) {
     return { erreur: insertion.erreur === "schema" ? "migration-requise" : "indisponible" };
   }
-  await noter(`Ajout événement : ${titre}`);
+  if (demandeNouvelleCommunaute && !insertion.donnees.length) {
+    return { erreur: "indisponible" };
+  }
+  await noter(
+    demandeNouvelleCommunaute
+      ? `Demande événement pour nouvelle communauté : ${titre}`
+      : `Ajout événement : ${titre}`,
+  );
   revalidatePath("/evenements");
   revalidatePath("/communautes");
-  return { succes: true };
+  return { succes: true, demandeEnAttente: demandeNouvelleCommunaute };
 }
 
 export async function ajouterCommunaute(formData: FormData) {

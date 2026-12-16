@@ -2,10 +2,10 @@ import { Suspense } from "react";
 import Cadre from "../cadre";
 import UiIcon from "../ui-icon";
 import PortalLoading from "../portal-loading";
-import { traiterDemandeResponsable } from "../actions";
+import { traiterDemandeCommunaute, traiterDemandeResponsable } from "../actions";
 import { db, lireBase, utilisateur } from "@/lib/base";
 
-type Props = { searchParams: Promise<{ erreur?: string }> };
+type Props = { searchParams: Promise<{ erreur?: string; demande?: string }> };
 
 export default function Responsables({ searchParams }: Props) {
   return (
@@ -17,7 +17,7 @@ export default function Responsables({ searchParams }: Props) {
 
 async function ContenuResponsables({ searchParams }: Props) {
   const role = await utilisateur(true);
-  const [{ erreur }, lecture] = await Promise.all([
+  const [{ erreur, demande: resultatDemande }, lecture, lectureCommunautes] = await Promise.all([
     searchParams,
     lireBase(() =>
       db()`select r.id, r.nom, r.email, c.nom as communaute,
@@ -26,6 +26,16 @@ async function ContenuResponsables({ searchParams }: Props) {
         join communautes c on c.id = r.communaute_id
         where r.statut = 'en_attente'
         order by r.cree_le asc`,
+    ),
+    lireBase(() =>
+      db()`select id, type, nom_communaute, nom_demandeur, email_demandeur,
+          titre_evenement, theme,
+          to_char(date_evenement, 'DD/MM/YYYY') as jour,
+          to_char(heure_debut, 'HH24:MI') as debut,
+          to_char(heure_fin, 'HH24:MI') as fin
+        from demandes_communautes
+        where statut = 'en_attente'
+        order by cree_le asc`,
     ),
   ]);
   const demandes = lecture.ok
@@ -39,12 +49,32 @@ async function ContenuResponsables({ searchParams }: Props) {
         recue: typeof demande.recue === "string" && demande.recue.trim() ? demande.recue.trim() : "date non renseignée",
       }))
     : [];
+  const demandesCommunautes = lectureCommunautes.ok
+    ? lectureCommunautes.donnees.map((item) => ({
+      id: Number(item.id),
+      type: item.type === "evenement" ? "evenement" as const : "responsable" as const,
+      communaute: typeof item.nom_communaute === "string" && item.nom_communaute.trim()
+        ? item.nom_communaute.trim()
+        : "Communauté sans nom",
+      nom: typeof item.nom_demandeur === "string" && item.nom_demandeur.trim()
+        ? item.nom_demandeur.trim()
+        : "Demandeur",
+      email: typeof item.email_demandeur === "string" ? item.email_demandeur : "",
+      titre: typeof item.titre_evenement === "string" && item.titre_evenement.trim()
+        ? item.titre_evenement.trim()
+        : "",
+      theme: typeof item.theme === "string" ? item.theme : "",
+      jour: typeof item.jour === "string" ? item.jour : "Date à confirmer",
+      debut: typeof item.debut === "string" ? item.debut : "",
+      fin: typeof item.fin === "string" ? item.fin : "",
+    }))
+    : [];
 
   return (
     <Cadre role={role} titre="Demandes responsables" currentPath="/responsables">
       <div className="page-content page-content--wide">
         <section className="glass-panel">
-          <h2>À valider <span className="info-badge">{demandes.length} demandes</span></h2>
+          <h2>Inscriptions responsables <span className="info-badge">{demandes.length} demandes</span></h2>
           {!lecture.ok && (
             <p className="form-note form-note--error" role="alert">
               {lecture.erreur === "schema"
@@ -78,6 +108,61 @@ async function ContenuResponsables({ searchParams }: Props) {
             </ul>
           ) : lecture.ok ? (
             <p className="form-note">Aucune demande en attente.</p>
+          ) : null}
+        </section>
+        <section className="glass-panel">
+          <h2>Nouvelles communautés et événements proposés <span className="info-badge">{demandesCommunautes.length} demandes</span></h2>
+          {!lectureCommunautes.ok && (
+            <p className="form-note form-note--error" role="alert">
+              {lectureCommunautes.erreur === "schema"
+                ? "La table des demandes de communautés est absente. Appliquez docs/migrations/2026-communautes-evenements-publics.sql."
+                : "Les nouvelles demandes n’ont pas pu être lues depuis Neon. Aucune décision n’a été modifiée."}
+            </p>
+          )}
+          {resultatDemande === "indisponible"
+            ? <p className="form-note form-note--error" role="alert">La demande n’a pas pu être traitée. Aucune validation n’a été confirmée ; vérifiez Neon et réessayez.</p>
+            : resultatDemande === "email-existe"
+              ? <p className="form-note form-note--error" role="alert">Un compte responsable utilise déjà cette adresse e-mail. La demande est toujours en attente.</p>
+              : resultatDemande === "atelier-notion-existe"
+                ? <p className="form-note form-note--error" role="alert">Un événement Atelier Notion existe déjà. Cette demande est restée en attente.</p>
+                : resultatDemande === "approuvee"
+                  ? <p className="form-note form-note--success" role="status">La demande a été approuvée.</p>
+                  : resultatDemande === "refusee"
+                    ? <p className="form-note form-note--pending" role="status">La demande a été refusée.</p>
+                    : resultatDemande
+                      ? <p className="form-note form-note--error" role="alert">Cette demande a déjà été traitée ou n’est plus disponible.</p>
+                      : null}
+          {lectureCommunautes.ok && demandesCommunautes.length ? (
+            <ul className="record-list">
+              {demandesCommunautes.map((item) => (
+                <li className="record-card" key={item.id}>
+                  <span className="info-badge">{item.type === "evenement" ? "Proposition d’événement" : "Inscription responsable"}</span>
+                  <strong className="community-request-name">{item.communaute}</strong>
+                  {item.type === "evenement" ? (
+                    <div className="record-meta">
+                      {item.titre} · {item.jour}{item.debut ? ` · ${item.debut}${item.fin ? `–${item.fin}` : ""}` : ""}
+                      {item.theme && ` · ${item.theme}`}
+                    </div>
+                  ) : (
+                    <div className="record-meta">{item.nom} · {item.email}</div>
+                  )}
+                  <div className="approval-actions">
+                    <form action={traiterDemandeCommunaute}>
+                      <input type="hidden" name="demandeId" value={item.id} />
+                      <input type="hidden" name="decision" value="approuve" />
+                      <button className="primary-button">Approuver <UiIcon name="arrow-up-right" /></button>
+                    </form>
+                    <form action={traiterDemandeCommunaute}>
+                      <input type="hidden" name="demandeId" value={item.id} />
+                      <input type="hidden" name="decision" value="refuse" />
+                      <button className="approval-reject">Refuser</button>
+                    </form>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : lectureCommunautes.ok ? (
+            <p className="form-note">Aucune nouvelle demande en attente.</p>
           ) : null}
         </section>
       </div>

@@ -1,29 +1,16 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import Cadre from "../cadre";
 import CommunityImage from "../community-image";
 import UiIcon from "../ui-icon";
 import PortalLoading from "../portal-loading";
 import EventForm from "./event-form";
+import EventExplorer from "./event-explorer";
+import type { EvenementPublic } from "./event-types";
 import { db, lireBase, sessionUtilisateur } from "@/lib/base";
 import { communautesInitiales } from "@/lib/communautes-initiales";
 
 type Communaute = { id: number; nom: string };
-type Evenement = {
-  id: number;
-  titre: string;
-  participants: number;
-  compteRendu: string;
-  participantsMaximum: number;
-  theme: string;
-  banniere: string | null;
-  jour: string;
-  debut: string;
-  fin: string;
-  communauteId: number;
-  communauteNom: string;
-};
 
 function nombre(value: unknown) {
   const parsed = Number(value);
@@ -44,7 +31,7 @@ function urlAffiche(value: unknown): string | null {
   }
 }
 
-function normaliserEvenement(event: Record<string, unknown>): Evenement {
+function normaliserEvenement(event: Record<string, unknown>): EvenementPublic {
   return {
     id: nombre(event.id),
     titre: texte(event.titre, "Événement sans titre"),
@@ -54,10 +41,12 @@ function normaliserEvenement(event: Record<string, unknown>): Evenement {
     theme: texte(event.theme, ""),
     banniere: urlAffiche(event.banniere_url),
     jour: texte(event.jour, "Date à confirmer"),
+    dateISO: texte(event.date_iso, ""),
     debut: texte(event.debut, ""),
     fin: texte(event.fin, ""),
     communauteId: nombre(event.communaute_id),
     communauteNom: texte(event.nom, "Communauté"),
+    aLaUne: event.a_la_une === true,
   };
 }
 
@@ -103,15 +92,17 @@ async function ContenuEvenements() {
 
   const lectureEvenements = await lireBase(() =>
     role === "admin"
-      ? db()`select e.id, e.titre, e.compte_rendu, e.participants, e.participants_max, e.theme, e.banniere_url,
+    ? db()`select e.id, e.titre, e.compte_rendu, e.participants, e.participants_max, e.theme, e.banniere_url, e.a_la_une,
           to_char(e.date_evenement, 'DD/MM/YYYY') as jour,
+        to_char(e.date_evenement, 'YYYY-MM-DD') as date_iso,
           to_char(e.heure_debut, 'HH24:MI') as debut,
           to_char(e.heure_fin, 'HH24:MI') as fin,
           c.id as communaute_id, c.nom
         from evenements e join communautes c on c.id = e.communaute_id
         order by e.date_evenement desc, e.heure_debut desc`
-      : db()`select e.id, e.titre, null::text as compte_rendu, e.participants, e.participants_max, e.theme, e.banniere_url,
+      : db()`select e.id, e.titre, null::text as compte_rendu, e.participants, e.participants_max, e.theme, e.banniere_url, e.a_la_une,
           to_char(e.date_evenement, 'DD/MM/YYYY') as jour,
+          to_char(e.date_evenement, 'YYYY-MM-DD') as date_iso,
           to_char(e.heure_debut, 'HH24:MI') as debut,
           to_char(e.heure_fin, 'HH24:MI') as fin,
           c.id as communaute_id, c.nom
@@ -120,7 +111,7 @@ async function ContenuEvenements() {
         order by e.date_evenement desc, e.heure_debut desc`,
   );
 
-  let evenements: Evenement[] = [];
+  let evenements: EvenementPublic[] = [];
   let schemaEvenementsPret = false;
   let erreurEvenements: "schema" | "indisponible" | null = null;
   if (lectureEvenements.ok) {
@@ -133,11 +124,13 @@ async function ContenuEvenements() {
       role === "admin"
         ? db()`select e.id, e.titre, e.compte_rendu, e.participants,
             to_char(e.date_evenement, 'DD/MM/YYYY') as jour,
+            to_char(e.date_evenement, 'YYYY-MM-DD') as date_iso,
             c.id as communaute_id, c.nom
           from evenements e join communautes c on c.id = e.communaute_id
           order by e.date_evenement desc`
         : db()`select e.id, e.titre, null::text as compte_rendu, e.participants,
             to_char(e.date_evenement, 'DD/MM/YYYY') as jour,
+            to_char(e.date_evenement, 'YYYY-MM-DD') as date_iso,
             c.id as communaute_id, c.nom
           from evenements e join communautes c on c.id = e.communaute_id
           where ${role !== "responsable"} or c.id = ${session?.communityId ?? 0}
@@ -165,6 +158,10 @@ async function ContenuEvenements() {
     lectureCommunautes.ok &&
     communauteResponsableExiste &&
     (role !== "admin" || communautesReelles.length > 0);
+  const evenementsAffiches = evenements.map((event) => ({
+    ...event,
+    compteRendu: role === "admin" ? event.compteRendu : undefined,
+  }));
 
   return (
     <Cadre role={role} titre="Événements" currentPath="/evenements">
@@ -191,7 +188,12 @@ async function ContenuEvenements() {
         {role && formulaireDisponible ? (
           <section className="page-form">
             <h2>Proposer un événement</h2>
-            <EventForm role={role} communautes={communautesReelles} datesOccupees={datesOccupees} />
+            <EventForm
+              role={role}
+              communautes={communautesReelles}
+              communityId={session?.communityId ?? null}
+              datesOccupees={datesOccupees}
+            />
           </section>
         ) : role ? (
           <section className="glass-panel">
@@ -214,42 +216,12 @@ async function ContenuEvenements() {
         )}
         <section className="glass-panel">
           <h2>Les rendez-vous <span className="info-badge">{evenements.length} événements</span></h2>
-          {evenements.length ? (
-            <ul className="record-list">
-              {evenements.map((event) => (
-                <li className="record-card public-event-card" key={`${event.id}-${event.titre}`}>
-                  {event.banniere && (
-                    <Image
-                      className="event-banner"
-                      src={event.banniere}
-                      alt={`Affiche : ${event.titre}`}
-                      width={960}
-                      height={540}
-                      unoptimized
-                    />
-                  )}
-                  <div className="record-card-copy">
-                    <strong>{event.titre}</strong>
-                    <div className="record-meta">
-                      {event.jour} · {event.debut}{event.fin ? `–${event.fin}` : ""}
-                      {` · ${event.communauteNom}`}
-                      {event.participants > 0 && ` · ${event.participants} participants`}
-                      {event.participantsMaximum > 0 && ` · Jusqu’à ${event.participantsMaximum} personnes`}
-                    </div>
-                    {event.theme && <p>{event.theme}</p>}
-                    {role === "admin" && event.compteRendu && <p className="event-notes">{event.compteRendu}</p>}
-                    {event.communauteId > 0 && (
-                      <Link className="dashboard-link" href={`/communautes/${event.communauteId}`}>
-                        Voir la communauté <UiIcon name="arrow-up-right" />
-                      </Link>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : !erreurEvenements ? (
-            <p className="form-note">Aucun événement n’est encore enregistré.</p>
-          ) : null}
+          <EventExplorer
+            evenements={evenementsAffiches}
+            communautes={communautesAffichees}
+            aujourdHui={new Date().toISOString().slice(0, 10)}
+            afficherVide={!erreurEvenements}
+          />
         </section>
         <section className="glass-panel">
           <h2>Explorer les communautés</h2>
