@@ -63,7 +63,7 @@ export default function EventExplorer({
             {event.jour}{event.debut ? ` · ${event.debut}${event.fin ? `–${event.fin}` : ""}` : ""}
             {` · ${event.communauteNom}`}
             {event.participants > 0 && ` · ${event.participants} participants`}
-            {event.participantsMaximum > 0 && ` · Jusqu’à ${event.participantsMaximum} personnes`}
+            {event.participantsMaximum > 0 && ` · ${event.participantsMaximum} participants`}
           </div>
           {event.theme && <p>{event.theme}</p>}
           {event.compteRendu && <p className="event-notes">{event.compteRendu}</p>}

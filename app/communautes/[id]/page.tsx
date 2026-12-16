@@ -187,7 +187,7 @@ async function ContenuCommunaute({ params }: Props) {
                   <div className="record-meta">
                     {event.jour}
                     {event.debut && ` · ${event.debut}${event.fin ? `–${event.fin}` : ""}`}
-                    {event.participants_max && ` · Jusqu’à ${event.participants_max} personnes`}
+                    {event.participants_max && ` · ${event.participants_max} participants`}
                     {event.participants > 0 && ` · ${event.participants} participants`}
                   </div>
                   {event.theme && <p>{event.theme}</p>}

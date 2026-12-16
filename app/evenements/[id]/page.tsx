@@ -114,7 +114,7 @@ async function ContenuEvenement({ params }: Props) {
             {communaute ? ` · ${communaute}` : ""}
           </p>
           {theme && <p>{theme}</p>}
-          {participantsMaximum > 0 && <p>Jusqu’à {participantsMaximum} personnes attendues.</p>}
+          {participantsMaximum > 0 && <p>{participantsMaximum} participants</p>}
           {participants > 0 && <p>{participants} participants.</p>}
           <div className="event-detail-poster">
             <EventPoster
