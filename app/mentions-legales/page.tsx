@@ -1,7 +1,5 @@
 import Link from "next/link";
-import UiIcon from "../ui-icon";
-import ThemeToggle from "../theme-toggle";
-import MainNavigation from "../main-navigation";
+import SiteHeader from "../site-header";
 
 export const metadata = {
   title: "Mentions légales et données | Espace Communautés — Institut français du Togo",
@@ -10,12 +8,8 @@ export const metadata = {
 export default function MentionsLegales() {
   return (
     <main className="legal-shell">
-      <MainNavigation currentPath="/mentions-legales" />
+      <SiteHeader currentPath="/mentions-legales" />
       <header className="legal-header">
-        <div className="legal-header-top">
-          <Link href="/" className="legal-brand">Espace Institut français <span>Retour à l’accueil <UiIcon name="arrow-up-right" /></span></Link>
-          <ThemeToggle />
-        </div>
         <p className="eyebrow">Prototype de hackathon</p>
         <h1>Mentions légales<br />et données personnelles</h1>
         <p>Une présentation simple des données utilisées par cette maquette et de leur usage pendant le pilote.</p>

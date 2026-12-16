@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CommunityNetwork, { type NetworkCommunity } from "./community-network";
 import UiIcon from "./ui-icon";
-import ThemeToggle from "./theme-toggle";
+import SiteHeader from "./site-header";
 
 const reseau: NetworkCommunity[] = [
   {
@@ -45,28 +45,7 @@ const reseau: NetworkCommunity[] = [
 export default function Accueil() {
   return (
     <main className="landing-shell">
-      <header className="landing-topbar">
-        <Link href="/" className="landing-brand">
-          <Image src="/ift.webp" alt="" width={78} height={78} className="landing-brand-image" />
-          <span className="landing-brand-copy">
-            <strong>Espace Institut français</strong>
-            <span>Institut français du Togo</span>
-          </span>
-        </Link>
-        <nav className="landing-navigation" aria-label="Navigation principale">
-          <ul className="landing-navigation-list">
-            <li><Link href="/" className="landing-nav-link" aria-current="page">Accueil</Link></li>
-            <li><Link href="/communautes" className="landing-nav-link">Communautés</Link></li>
-            <li><Link href="/evenements" className="landing-nav-link">Événements</Link></li>
-            <li><Link href="/conventions" className="landing-nav-link">Conventions</Link></li>
-            <li><Link href="/connexion" className="landing-nav-link">Espace de gestion</Link></li>
-            <li><Link href="/mentions-legales" className="landing-nav-link">Mentions légales</Link></li>
-          </ul>
-        </nav>
-        <div className="landing-top-actions">
-          <ThemeToggle />
-        </div>
-      </header>
+      <SiteHeader currentPath="/" />
 
       <section className="landing-hero">
         <div className="landing-visual">
