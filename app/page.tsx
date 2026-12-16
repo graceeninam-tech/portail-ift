@@ -6,9 +6,9 @@ import SiteHeader from "./site-header";
 
 const reseau: NetworkCommunity[] = [
   {
-    nom: "GDG (Google Developer Group)",
+    nom: "GDG (Google Developer Groups Lomé)",
     categorie: "COMMUNAUTÉ DE DÉVELOPPEURS GOOGLE",
-    description: "La communauté Google Developer Group de Lomé partage ses expériences et explore les technologies Google. DevFest Lomé en est l’événement phare.",
+    description: "La communauté Google Developer Groups de Lomé partage ses expériences et explore les technologies Google. DevFest Lomé en est l’événement phare.",
     image: "/gdg.jpg",
     style: "ecosystem-art",
   },
@@ -36,7 +36,7 @@ const reseau: NetworkCommunity[] = [
   {
     nom: "TDEV",
     categorie: "COMMUNAUTÉ DE DÉVELOPPEURS",
-    description: "Un espace pour échanger sur le développement logiciel, les pratiques et les projets locaux.",
+    description: "Un espace pour échanger sur le développement logiciel, les pratiques et les projets locaux. TDEV Festival en est l’événement phare.",
     image: "/tdev.jpg",
     style: "ecosystem-art",
   },
@@ -77,6 +77,33 @@ export default function Accueil() {
     <main className="landing-shell">
       <SiteHeader currentPath="/" />
 
+      <section className="landing-proof" aria-label="Les services de l’Espace Communautés">
+        <Link href="/communautes" className="landing-proof-item">
+          <span className="landing-proof-index">01</span>
+          <span className="landing-proof-copy">
+            <strong>Communautés actives</strong>
+            <small>Découvrez les groupes tech de Lomé</small>
+          </span>
+          <UiIcon name="arrow-up-right" />
+        </Link>
+        <Link href="/evenements" className="landing-proof-item">
+          <span className="landing-proof-index">02</span>
+          <span className="landing-proof-copy">
+            <strong>Historique des événements</strong>
+            <small>Retrouvez les rencontres et activités</small>
+          </span>
+          <UiIcon name="arrow-up-right" />
+        </Link>
+        <Link href="/conventions" className="landing-proof-item">
+          <span className="landing-proof-index">03</span>
+          <span className="landing-proof-copy">
+            <strong>Suivi des conventions</strong>
+            <small>Consultez engagements et échéances</small>
+          </span>
+          <UiIcon name="arrow-up-right" />
+        </Link>
+      </section>
+
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="landing-visual">
           <Image
@@ -103,7 +130,7 @@ export default function Accueil() {
               Voir les événements <UiIcon name="arrow-up-right" />
             </Link>
           </div>
-          <aside className="landing-host-note" aria-label="Institution hôte">
+          <aside className="landing-host-note" aria-label="Institution hôte : Institut français du Togo">
             <Image src="/ift.webp" alt="" width={42} height={42} className="landing-host-image" />
             <span>
               <small>Institution hôte</small>

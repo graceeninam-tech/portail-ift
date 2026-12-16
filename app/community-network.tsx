@@ -59,6 +59,9 @@ export default function CommunityNetwork({ communities }: { communities: Network
               <strong>{community.nom}</strong>
               <span className="asset-caption">{community.categorie}</span>
               <p className="ecosystem-description">{community.description}</p>
+              <span className="ecosystem-preview">
+                Aperçu rapide <UiIcon name="arrow-up-right" size={14} />
+              </span>
             </div>
           </button>
         ))}

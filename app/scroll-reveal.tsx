@@ -7,6 +7,7 @@ const revealSelector = [
   ".page-content > .page-form",
   ".page-content > .glass-panel",
   ".page-content > .ai-summary",
+  ".landing-proof",
   ".metrics-grid > .metric-card",
   ".record-list > .record-card",
   ".landing-stats",
