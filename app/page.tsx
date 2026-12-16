@@ -113,6 +113,15 @@ export default function Accueil() {
         </div>
       </section>
 
+      <section className="landing-stats" aria-label="L’écosystème en quelques repères">
+        {repères.map(({ valeur, libelle }) => (
+          <div className="landing-stat" key={libelle}>
+            <strong>{valeur}</strong>
+            <span>{libelle}</span>
+          </div>
+        ))}
+      </section>
+
       <section className="landing-proof" aria-label="Les services de l’Espace Communautés">
         <Link href="/communautes" className="landing-proof-item">
           <span className="landing-proof-index">01</span>
@@ -138,15 +147,6 @@ export default function Accueil() {
           </span>
           <UiIcon name="arrow-up-right" />
         </Link>
-      </section>
-
-      <section className="landing-stats" aria-label="L’écosystème en quelques repères">
-        {repères.map(({ valeur, libelle }) => (
-          <div className="landing-stat" key={libelle}>
-            <strong>{valeur}</strong>
-            <span>{libelle}</span>
-          </div>
-        ))}
       </section>
 
       <section className="how-it-works" aria-labelledby="how-it-works-title">

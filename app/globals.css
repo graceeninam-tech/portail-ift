@@ -21,6 +21,12 @@
   --text-strong: #eff6ff;
   --text-secondary: #bbc8d8;
   --text-subtle: #8193ac;
+  --proof-surface: linear-gradient(135deg, #102b3b, #123d47);
+  --proof-hover: linear-gradient(135deg, #173b50, #19505a);
+  --proof-border: rgba(116, 190, 190, 0.28);
+  --proof-ink: #f1f7f7;
+  --proof-muted: #bad0d4;
+  --proof-accent: #86ddca;
 }
 
 @keyframes host-note-pulse {
@@ -66,6 +72,12 @@
   --text-strong: #202b3b;
   --text-secondary: #435166;
   --text-subtle: #58677c;
+  --proof-surface: linear-gradient(135deg, #e7f1f4, #dbe9ed);
+  --proof-hover: linear-gradient(135deg, #f8fcfd, #ffffff);
+  --proof-border: rgba(31, 83, 98, 0.24);
+  --proof-ink: #173946;
+  --proof-muted: #48626c;
+  --proof-accent: #1a7480;
 }
 
 * {
@@ -1044,22 +1056,22 @@ a:active {
   align-items: center;
   gap: 11px;
   padding: 11px 13px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--proof-border);
   border-radius: 13px;
-  background: var(--panel);
+  background: var(--proof-surface);
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
 }
 
 .landing-proof-item:hover,
 .landing-proof-item:focus-visible {
   transform: translateY(-4px) scale(1.01);
-  border-color: var(--cyan);
-  background: var(--panel-bright);
+  border-color: var(--proof-accent);
+  background: var(--proof-hover);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
 }
 
 .landing-proof-index {
-  color: var(--cyan);
+  color: var(--proof-accent);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1073,12 +1085,12 @@ a:active {
 }
 
 .landing-proof-copy strong {
-  color: var(--ink);
+  color: var(--proof-ink);
   font-size: 11px;
 }
 
 .landing-proof-copy small {
-  color: var(--muted);
+  color: var(--proof-muted);
   font-size: 10px;
   line-height: 1.4;
 }
@@ -1086,7 +1098,7 @@ a:active {
 .landing-proof-item > svg {
   width: 14px;
   height: 14px;
-  color: var(--cyan);
+  color: var(--proof-accent);
   transition: transform 160ms ease;
 }
 
