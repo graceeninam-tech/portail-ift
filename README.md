@@ -19,6 +19,3 @@ Importer le dépôt dans Vercel et ajouter les mêmes variables.
 - Les inscriptions de responsables restent en attente jusqu’à leur approbation. Les visiteurs ne voient ni les coordonnées des référents ni les comptes rendus d’événements.
 - L’index unique `evenements_atelier_notion_unique` et le contrôle du formulaire empêchent de recréer un doublon exact « Atelier Notion ».
 - La page `/mentions-legales` décrit les données du prototype. Son contact, les transferts, les bases légales et les procédures doivent être validés par l’Institut avant production.
-
-## Limites du MVP
-Le responsable de démonstration partagé reste limité à la communauté n° 1. La purge des données à la clôture du pilote est manuelle. Modification et suppression générale des données restent à faire.
