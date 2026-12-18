@@ -1142,6 +1142,27 @@ a:active {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
+.notion-sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.notion-sync-button {
+  min-height: 36px;
+  padding: 8px 10px;
+}
+
+.notion-sync-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.notion-sync .form-note {
+  flex-basis: 100%;
+}
+
 .ai-summary {
   padding: 16px;
   color: var(--text-secondary);

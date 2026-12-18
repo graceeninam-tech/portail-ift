@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Cadre from "../cadre";
 import { db, utilisateur } from "@/lib/base";
 import UiIcon from "../ui-icon";
+import NotionSyncButton from "./notion-sync-button";
 
 type ResultatBilan = {
   texte: string;
@@ -67,6 +68,7 @@ async function ContenuTableau({ searchParams }: Props) {
             <div className="dashboard-actions">
               <a href="/tableau?bilan=1" className="dashboard-link">Générer le bilan avec l’IA <UiIcon name="arrow-up-right" /></a>
               <a href="/export" className="dashboard-link">Exporter en CSV <UiIcon name="arrow-down" /></a>
+              <NotionSyncButton />
             </div>
           )}
         </section>
